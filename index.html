@@ -193,7 +193,7 @@ body.ur .chip,body.ur .love,body.ur .note,body.ur textarea{font-family:"Noto Nas
 .ripple{stroke-dasharray:30 14;animation:rip 3s linear infinite}
 @keyframes rip{to{stroke-dashoffset:-88}}
 /* names: handwriting reveal + gold foil sweep */
-.names{text-shadow:none;filter:drop-shadow(0 2px 6px rgba(255,240,215,.9))}
+.names{text-align:center;width:100%;text-shadow:none;filter:drop-shadow(0 2px 6px rgba(255,240,215,.9))}
 .names>span{display:block;background:linear-gradient(100deg,#6e1c2c 0%,#6e1c2c 38%,#d9b264 46%,#fff0c8 50%,#d9b264 54%,#6e1c2c 62%,#6e1c2c 100%);background-size:300% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent}
 .names i{color:transparent}
 .names.rv{opacity:1;transform:none;clip-path:inset(0 100% 0 0);transition:none}
@@ -378,7 +378,6 @@ body.ur .fu small{letter-spacing:0;font:500 13px/2 "Noto Nastaliq Urdu",serif}
 <!-- COUNTDOWN -->
 <section id="count"><div class="wrap">
   <p class="lab rv"><span class="t-en">COUNTING THE MOMENTS</span><span class="t-ur">لمحے گنتے ہوئے</span></p>
-  <h2 class="rv"><span class="t-en">Until we say Qubool</span><span class="t-ur">قبول ہے کہنے تک</span></h2>
   <div class="flips rv" id="flips"></div>
 </div></section>
 
@@ -394,15 +393,6 @@ body.ur .fu small{letter-spacing:0;font:500 13px/2 "Noto Nastaliq Urdu",serif}
   <p class="note"><span class="t-en">Your wishes go straight to the families</span><span class="t-ur">آپ کی دعائیں سیدھی گھر والوں تک پہنچیں گی</span></p>
 </div></section>
 
-<!-- RSVP -->
-<section id="rsvp"><div class="wrap rv">
-  <p class="lab"><span class="t-en">KINDLY REPLY</span><span class="t-ur">جواب دیجیے</span></p>
-  <h2><span class="t-en">Aap aa rahe hain na?</span><span class="t-ur">آپ آ رہے ہیں نا؟</span></h2>
-  <p class="subi"><span class="t-en">Just one tap, and the families will know.</span><span class="t-ur">بس ایک ٹیپ، اور گھر والوں کو خبر ہو جائے گی</span></p>
-  <p class="q"><span class="t-en">How many of you will come?</span><span class="t-ur">آپ کتنے افراد آئیں گے؟</span></p>
-  <div class="cnt"><button class="step" id="minus" type="button" aria-label="Fewer guests">−</button><output id="gn">1</output><button class="step" id="plus" type="button" aria-label="More guests">+</button><span class="t-en">GUESTS</span><span class="t-ur">مہمان</span></div>
-  <a class="btn g w" id="sendRsvp" target="_blank" rel="noopener"><span class="t-en">Confirm on WhatsApp</span><span class="t-ur">واٹس ایپ پر تصدیق کریں</span></a>
-</div></section>
 
 <!-- VENUE -->
 <section id="venue"><div class="wrap">
@@ -494,9 +484,6 @@ body.ur .fu small{letter-spacing:0;font:500 13px/2 "Noto Nastaliq Urdu",serif}
   $('lc').textContent=love;
   $('love').addEventListener('click',()=>{love++;$('lc').textContent=love;try{localStorage.setItem('ha-love',love)}catch(e){}burst()});
 
-  let g=1;const gn=$('gn');
-  const updR=()=>{gn.textContent=g;$('sendRsvp').href=wa(`Assalam o Alaikum! InshaAllah we will attend Haider & Areeba's Shalima on Saturday, 9 January — ${g} guest${g>1?'s':''}.`)};
-  $('minus').addEventListener('click',()=>{if(g>1)g--;updR()});$('plus').addEventListener('click',()=>{if(g<20)g++;updR()});updR();
 
   // petals
   const P=$('petals'), cols=['#f0b9ae','#e8a79b','#f4d891','#ecd49a','#f7e6c4'];
@@ -570,9 +557,7 @@ body.ur .fu small{letter-spacing:0;font:500 13px/2 "Noto Nastaliq Urdu",serif}
   $('chips').addEventListener('click',e=>{if(e.target.classList.contains('chip')){const r=e.target.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,16,4)}});
 
   // ---------- RSVP: confetti, counter bump ----------
-  $('sendRsvp').addEventListener('click',e=>confetti(e.clientX||innerWidth/2,e.clientY||innerHeight*.7));
   $('sendDua').addEventListener('click',e=>burst(e.clientX||innerWidth/2,e.clientY||innerHeight*.7,50,7));
-  const gn=$('gn');['plus','minus'].forEach(id=>$(id).addEventListener('click',()=>{gn.classList.remove('bump');void gn.offsetWidth;gn.classList.add('bump')}));
 }
 </script>
 </body>
