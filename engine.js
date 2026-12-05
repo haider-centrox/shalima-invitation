@@ -7,7 +7,7 @@ if(!window.THREE){fail();return}
 window.addEventListener('error',()=>{if(!document.body.classList.contains('ready'))fail()});
 const T=THREE;let R;
 try{R=new T.WebGLRenderer({canvas:cvs,antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:SHOT});if(!R.getContext())throw 0}catch(e){fail();return}
-let DPR=Math.min(1.5,window.devicePixelRatio||1);R.setPixelRatio(DPR);
+let DPR=Math.min(1.75,window.devicePixelRatio||1);R.setPixelRatio(DPR);
 R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;
 const S=new T.Scene(),CAM=new T.PerspectiveCamera(55,1,.1,700);
 let seed=7;const rand=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};const rnd=(a,b)=>a+rand()*(b-a);
@@ -276,7 +276,34 @@ makeBoard('duas',1536,1380,2.2,1.98,bpos(dStand,2.05).add(new T.Vector3(Math.sin
 // closing message floating over the forecourt
 makeBoard('closing',2048,614,13,3.9,new T.Vector3(0,12.2,-2),0,{transparent:true});
 boardMeshes.venue.mesh.material.transparent=true;boardMeshes.venue.mesh.material.opacity=0;boardMeshes.venue.mesh.visible=false;boardMeshes.closing.mesh.material.opacity=0;boardMeshes.closing.mesh.visible=false;pin.visible=false;
-const drawAllBoards=()=>{Object.values(boardMeshes).forEach(b=>b.draw());lastCd='';drawCd()};
+const drawAllBoards=()=>{Object.values(boardMeshes).forEach(b=>b.draw());lastCd='';drawCd();fillSharp()};
+
+
+// ---------- razor-sharp text: real HTML boards placed in 3D (CSS3DRenderer) ----------
+const CR=T.CSS3DRenderer?new T.CSS3DRenderer():null;let cssScene=null;const sharp={};
+if(CR){CR.domElement.className='css3d';hero.appendChild(CR.domElement);cssScene=new T.Scene()}
+const H={
+ welcome:()=>UR()?`<div class="bd"><p class="ar">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p><p class="u md">آپ کو دعوت دی جاتی ہے</p><p class="u gd lg">شادی و ولیمہ</p><p class="u nm">حیدر علی</p><p class="u gd">و</p><p class="u nm">اریبہ عثمان</p><hr><p class="u md">ہفتہ ۹ جنوری ۲۰۲۷</p></div>`
+  :`<div class="bd"><p class="ar">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p><p class="sf">You are invited to the</p><p class="cap gd big">SHALIMA</p><p class="sf">of</p><p class="nm">HAIDER ALI</p><p class="amp">&amp;</p><p class="nm">AREEBA USMAN</p><hr><p class="cap ink">SATURDAY · 9 JANUARY 2027</p></div>`,
+ date:()=>UR()?`<div class="bd"><p class="u gd lg">تاریخ یاد رکھیں</p><p class="u md">ہفتہ</p><p class="dd">09</p><p class="u nm2">جنوری ۲۰۲۷</p><hr><div class="tm"><div><b class="u">شام ۷ بجے</b><span class="u">آمد</span></div><div><b class="u">ساڑھے ۸</b><span class="u">عشائیہ</span></div></div></div>`
+  :`<div class="bd"><p class="cap gd">SAVE THE DATE</p><p class="cap soft">SATURDAY</p><p class="dd">09</p><p class="cap ink big2">JANUARY 2027</p><hr><div class="tm"><div><b>7:00 PM</b><span>ARRIVAL</span></div><div><b>8:30 PM</b><span>DINNER</span></div></div><p class="cap gd sm">THE SHALIMA</p></div>`,
+ venue:()=>UR()?`<div class="bd dk"><p class="u gl lg">مقام</p><p class="u wt nm">ایویئر مارکی</p><p class="u lt md">گلبرگ گرینز، اسلام آباد</p><hr><p class="u gl md">ہفتہ ۹ جنوری · شام ۷ بجے</p></div>`
+  :`<div class="bd dk"><p class="cap gl">THE VENUE</p><p class="nm wt">AVIOR MARQUEE</p><p class="sf lt">Gulberg Greens, Islamabad</p><hr><p class="cap gl">SAT 9 JANUARY · 7:00 PM</p></div>`,
+ duas:()=>UR()?`<div class="bd"><p class="u gd lg">دعا دیجیے</p><p class="u nm">اپنی دعائیں بھیجیں</p><hr><p class="u md">اللہ آپ دونوں کو خوش رکھے</p><p class="u md">محبت اور برکت کی دعا</p><p class="u md">شادی پر ملاقات ہوگی</p><p class="u gd md">نیچے سے واٹس ایپ پر بھیجیں</p></div>`
+  :`<div class="bd"><p class="cap gd">LEAVE A BLESSING</p><p class="nm">Send your duas</p><hr><p class="sf">May Allah bless you both</p><p class="sf">A lifetime of love &amp; barakah</p><p class="sf">See you at the Shalima</p><p class="cap gd sm">SEND YOURS ON WHATSAPP BELOW</p></div>`,
+ closing:()=>UR()?`<div class="cl"><p class="u">محبتوں اور دعاؤں کے ساتھ</p><p class="u big">حیدر و اریبہ</p></div>`:`<div class="cl"><p class="cap">WITH LOVE &amp; DUAS</p><p class="sc">Haider &amp; Areeba</p></div>`,
+ cd:()=>{let s=Math.max(0,Math.floor((TARGET-Date.now())/1000));const v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];const L=UR()?['دن','گھنٹے','منٹ','سیکنڈ']:['DAYS','HOURS','MINS','SECS'];
+   return `<div class="cdp">${v.map((n,i)=>`<div><b>${String(n).padStart(2,'0')}</b><span class="${UR()?'u':''}">${L[i]}</span></div>`).join('')}</div>`}
+};
+const PXW={welcome:800,date:800,venue:880,duas:880,closing:1300,cd:800};
+const addSharp=(kind,mesh,worldW)=>{if(!CR)return;const el=document.createElement('div');el.className='b3 b3-'+kind;el.style.width=PXW[kind]+'px';
+ const o=new T.CSS3DObject(el);o.position.copy(mesh.position);o.rotation.copy(mesh.rotation);o.scale.setScalar(worldW/PXW[kind]);
+ const n=new T.Vector3(0,0,1).applyAxisAngle(T.Object3D.DefaultUp,mesh.rotation.y);o.position.add(n.multiplyScalar(.004));cssScene.add(o);sharp[kind]={o,el,mesh,h:mesh.geometry.parameters.height/(worldW/PXW[kind])}};
+const fillSharp=()=>{Object.entries(sharp).forEach(([k,s])=>{s.el.innerHTML=H[k]();s.el.style.height=s.h+'px'})};
+const STATION_BOARDS={welcome:['welcome'],date:['date','cd'],venue:['venue'],duas:['duas'],closing:['closing']};
+let shownId='';
+const showSharp=id=>{if(id===shownId)return;shownId=id;const on=STATION_BOARDS[id]||[];Object.entries(sharp).forEach(([k,s])=>s.el.classList.toggle('on',on.includes(k)))};
+addSharp('welcome',boardMeshes.welcome.mesh,1.6);addSharp('date',boardMeshes.date.mesh,1.6);addSharp('cd',cdMesh,1.6);addSharp('venue',boardMeshes.venue.mesh,4.4);addSharp('duas',boardMeshes.duas.mesh,2.2);addSharp('closing',boardMeshes.closing.mesh,13);
 
 // ---------- camera stations ----------
 const camFor=(mesh,dist,lift=.12)=>{const n=new T.Vector3(0,0,1).applyAxisAngle(T.Object3D.DefaultUp,mesh.rotation.y);return{pos:mesh.position.clone().add(n.multiplyScalar(dist)).add(new T.Vector3(0,lift,0)),look:mesh.position.clone()}};
@@ -285,7 +312,7 @@ const STATIONS=()=>{const portrait=CAM.aspect<.75,k=portrait?1:.8;return[
  Object.assign({id:'welcome'},(()=>{const c=camFor(boardMeshes.welcome.mesh,(portrait?3.05:2.5),-.05);c.look.y-=.28;return c})()),
  Object.assign({id:'date'},(()=>{const c=camFor(boardMeshes.date.mesh,(portrait?3.75:3),-.25);c.look.y-=.66;return c})()),
  {id:'venue',pos:new T.Vector3(0,9.1,1+(portrait?9.4:7.2)),look:new T.Vector3(0,9.95,1)},
- Object.assign({id:'duas'},(()=>{const c=camFor(boardMeshes.duas.mesh,(portrait?5:3.4),-.1);c.look.y-=.85;return c})()),
+ Object.assign({id:'duas'},(()=>{const c=camFor(boardMeshes.duas.mesh,(portrait?5.6:3.6),-.1);c.look.y-=.95;return c})()),
  {id:'closing',pos:new T.Vector3(0,5.2,27),look:new T.Vector3(0,8.2,-2)}]};
 
 // ---------- path & camera ----------
@@ -304,7 +331,7 @@ let started=false,t0=0,done=false,yaw=0,drag=false,lx=0,ly=0,horiz=false;
 cvs.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;ly=e.clientY;horiz=false});addEventListener('pointerup',()=>drag=false);
 addEventListener('pointerup',e=>{if(!done||!drag)return;const dy=e.clientY-ly,dx=e.clientX-lx;if(Math.abs(dy)>45&&Math.abs(dy)>Math.abs(dx))goStation(st+(dy<0?1:-1));else if(Math.abs(dx)>60)goStation(st+(dx<0?1:-1))},true);
 addEventListener('wheel',e=>{if(!done)return;if(Math.abs(e.deltaY)>20&&travel>=1)goStation(st+(e.deltaY>0?1:-1))},{passive:true});
-const resize=()=>{const w=hero.clientWidth,h=hero.clientHeight;R.setSize(w,h,false);CAM.aspect=w/h;CAM.fov=w/h<.75?60:44;CAM.updateProjectionMatrix()};addEventListener('resize',resize);resize();
+const resize=()=>{const w=hero.clientWidth,h=hero.clientHeight;R.setSize(w,h,false);if(CR)CR.setSize(w,h);CAM.aspect=w/h;CAM.fov=w/h<.75?60:44;CAM.updateProjectionMatrix()};addEventListener('resize',resize);resize();
 
 // ---------- loop with adaptive quality & pausing ----------
 const clock=new T.Clock();let visible=true,running=false,frames=0,acc=0,tier=0;const prev=new T.Vector3();
@@ -314,7 +341,7 @@ const kick=()=>{if(!running&&visible&&!document.hidden){running=true;clock.getDe
 const tick=()=>{if(!visible||document.hidden){running=false;return}
  const dt=Math.min(.05,clock.getDelta()),t=clock.elapsedTime;
  // adapt
- if(started&&tier<2){acc+=dt;frames++;if(frames>=45){const fps=frames/acc;frames=0;acc=0;if(fps<38){tier++;if(tier===1){DPR=Math.min(DPR,1.2);R.setPixelRatio(DPR);resize()}else{petals.count=70;fireOK=false;fountains.forEach(f=>f.pts.visible=false)}}}}
+ if(started&&tier<2){acc+=dt;frames++;if(frames>=45){const fps=frames/acc;frames=0;acc=0;if(fps<38){tier++;if(tier===1){DPR=Math.min(DPR,1.3);R.setPixelRatio(DPR);resize()}else{petals.count=70;fireOK=false;fountains.forEach(f=>f.pts.visible=false)}}}}
  if(started){const k=Math.min(1,(t-t0)/DRIVE),e=easeOut(k);prev.copy(car.position);placeCar(e);const dist=prev.distanceTo(car.position);for(let i=0;i<4;i++)wheels[i].rotation.z-=dist/.3;
   car.position.y=Math.sin(t*15)*.006*(1-k);
   if(!done){camAt(k);CAM.position.copy(tmpA);CAM.lookAt(tmpB);if(k>=1){done=true;arrive()}}
@@ -325,27 +352,28 @@ const tick=()=>{if(!visible||document.hidden){running=false;return}
  for(const f of fountains){if(!f.pts.visible)continue;const a=f.pts.geometry.attributes.position.array,v=f.vel;for(let i=0;i<a.length/3;i++){const j=i*3,q=i*4;v[q+3]-=dt;if(v[q+3]<=0){a[j]=f.x;a[j+1]=1.9;a[j+2]=f.z;const an=rand()*6.28,sp=rnd(.6,1);v[q]=Math.cos(an)*sp;v[q+1]=rnd(3.2,4.2);v[q+2]=Math.sin(an)*sp;v[q+3]=1.2}
   else{v[q+1]-=9.8*dt;a[j]+=v[q]*dt;a[j+1]+=v[q+1]*dt;a[j+2]+=v[q+2]*dt;if(a[j+1]<.5){a[j+1]=.5;v[q+3]=0}}}f.pts.geometry.attributes.position.needsUpdate=true}
  for(let i=fws.length-1;i>=0;i--){const f=fws[i],a=f.pts.geometry.attributes.position.array,v=f.v;for(let j=0;j<a.length;j+=3){a[j]+=v[j];a[j+1]+=v[j+1];a[j+2]+=v[j+2];v[j+1]-=.003;v[j]*=.985;v[j+2]*=.985}f.pts.geometry.attributes.position.needsUpdate=true;f.life-=dt*.55;f.pts.material.opacity=Math.max(0,f.life);if(f.life<=0){S.remove(f.pts);f.pts.geometry.dispose();f.pts.material.dispose();fws.splice(i,1)}}
- R.render(S,CAM);requestAnimationFrame(tick)};
+ R.render(S,CAM);if(CR&&done)CR.render(cssScene,CAM);requestAnimationFrame(tick)};
 
 // ---------- station travel ----------
 let st=0,fromP=new T.Vector3(),fromL=new T.Vector3(),toP=new T.Vector3(),toL=new T.Vector3(),travel=1,curL=new T.Vector3();
 let tStart=0;const goStation=i=>{const L=STATIONS();i=Math.max(0,Math.min(L.length-1,i));if(i===st&&travel>=1)return;fromP.copy(CAM.position);fromL.copy(curL.lengthSq()?curL:REST.look);toP.copy(L[i].pos);toL.copy(L[i].look);st=i;travel=0;tStart=performance.now();window.dispatchEvent(new CustomEvent('station',{detail:{i,id:L[i].id,n:L.length}}));kick()};
 const mid=new T.Vector3();
 const fadeTo=(mesh,on,dt)=>{const m=mesh.material;m.transparent=true;m.opacity+=((on?1:0)-m.opacity)*Math.min(1,dt*4);mesh.visible=m.opacity>.02};
-const stationTick=(t,dt)=>{fadeTo(boardMeshes.venue.mesh,st===3,dt);pin.visible=boardMeshes.venue.mesh.visible;fadeTo(boardMeshes.closing.mesh,st===5,dt);
+const stationTick=(t,dt)=>{fadeTo(boardMeshes.venue.mesh,st===3,dt);pin.visible=boardMeshes.venue.mesh.visible;fadeTo(boardMeshes.closing.mesh,st===5&&!CR,dt);
  if(travel<1){travel=Math.min(1,(performance.now()-tStart)/1700);const e=ease(travel);
   mid.copy(fromP).lerp(toP,.5);mid.y+=Math.min(6,fromP.distanceTo(toP)*.22);
   const a=1-e;tmpA.set(a*a*fromP.x+2*a*e*mid.x+e*e*toP.x,a*a*fromP.y+2*a*e*mid.y+e*e*toP.y,a*a*fromP.z+2*a*e*mid.z+e*e*toP.z);CAM.position.copy(tmpA);curL.copy(fromL).lerp(toL,e);CAM.lookAt(curL)}
  else{const sway=Math.sin(t*.35)*.05;CAM.position.set(toP.x+sway,toP.y+Math.sin(t*.5)*.02,toP.z);curL.copy(toL);CAM.lookAt(curL)}
  pin.position.y=12.2+Math.sin(t*1.6)*.25;pin.rotation.y=t*.8;
- if(Math.floor(t)!==Math.floor(t-dt))drawCd()};
+ if(Math.floor(t)!==Math.floor(t-dt)){drawCd();if(sharp.cd)sharp.cd.el.innerHTML=H.cd()}
+ showSharp(travel>=1?STATIONS()[st].id:'')};
 
 // ---------- public API ----------
 
 const arrive=()=>{curL.copy(REST.look);fromP.copy(CAM.position);toP.copy(REST.pos);toL.copy(REST.look);travel=1;st=0;for(let i=0;i<3;i++)setTimeout(firework,i*400);window.dispatchEvent(new Event('arrived'));window.dispatchEvent(new CustomEvent('station',{detail:{i:0,id:'arrival',n:6}}))};
 window.__3d={
  begin(){if(started)return;started=true;t0=clock.elapsedTime;petals.visible=true;done=false;kick()},
- replay(){done=false;yaw=0;t0=clock.elapsedTime;placeCar(0);kick()},
+ replay(){done=false;yaw=0;t0=clock.elapsedTime;placeCar(0);showSharp('');kick()},
  go(i){if(done)goStation(i)},next(){if(done)goStation(st+1)},prev(){if(done)goStation(st-1)},
  setLang(l){LANG=l;drawAllBoards();kick()},
  redrawSign:drawSign

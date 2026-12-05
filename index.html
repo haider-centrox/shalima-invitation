@@ -81,8 +81,40 @@ body:not(.ready) .g3{opacity:.35}
 #hint.on{opacity:.85}
 .ab:focus-visible,.nb:focus-visible,.chip:focus-visible,.fab:focus-visible{outline:2px solid #fff;outline-offset:3px}
 body.ur .mid b,body.ur .ab,body.ur .chip,body.ur .duain{font-family:"Noto Nastaliq Urdu",serif;letter-spacing:0}
+
+/* sharp HTML boards in 3D */
+.css3d{position:absolute!important;inset:0;pointer-events:none;z-index:2}
+.b3{opacity:0;transition:opacity .45s ease;font-family:"Cormorant Garamond",Georgia,serif;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+.b3.on{opacity:1}
+.b3 .bd{box-sizing:border-box;height:100%;background:#fffaf2;border:10px solid #b8903f;outline:3px solid #b8903f;outline-offset:-26px;padding:60px 46px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#4a1220;gap:6px}
+.b3 .bd.dk{background:#2a1020;border-color:#e2b65a;outline-color:#e2b65a}
+.b3 p{margin:0}
+.b3 .ar{font:700 46px/1.5 "Amiri",serif;color:#94701f}
+.b3 .sf{font:700 44px/1.25 "Cormorant Garamond",serif;color:#5a4a44}
+.b3 .cap{font:600 34px/1.3 Jost,Arial,sans-serif;letter-spacing:.2em}
+.b3 .big{font-size:64px;letter-spacing:.24em;margin:4px 0}.b3 .big2{font-size:48px;letter-spacing:.18em}.b3 .sm{font-size:28px;margin-top:22px}
+.b3 .gd{color:#94701f}.b3 .ink{color:#4a1220}.b3 .soft{color:#5a4a44}.b3 .gl{color:#f3d08a}.b3 .wt{color:#fff}.b3 .lt{color:#f6dcc0}
+.b3 .nm{font:700 82px/1.1 "Cormorant Garamond",serif;color:#4a1220;letter-spacing:.03em}
+.b3 .dk .nm{color:#fff}
+.b3 .amp{font:110px/1 "Great Vibes",cursive;color:#94701f;margin:-6px 0}
+.b3 .dd{font:700 250px/.9 "Cormorant Garamond",serif;color:#4a1220;margin:6px 0 10px}
+.b3 hr{width:62%;border:0;border-top:3px solid #b8903f;margin:20px auto}
+.b3 .dk hr{border-color:#e2b65a}
+.b3 .tm{display:grid;grid-template-columns:1fr 1fr;gap:20px;width:100%}
+.b3 .tm div{background:#f6ead2;border:3px solid #b8903f;padding:18px 6px}
+.b3 .tm b{display:block;font:700 60px/1.1 "Cormorant Garamond",serif;color:#4a1220}
+.b3 .tm span{font:600 26px Jost,Arial,sans-serif;letter-spacing:.2em;color:#94701f}
+.b3 .u{font-family:"Noto Nastaliq Urdu",serif!important;letter-spacing:0!important;line-height:2}
+.b3 .u.md{font-size:40px;font-weight:700;color:#5a4a44}.b3 .u.lg{font-size:50px;font-weight:700}.b3 .u.nm{font-size:76px}.b3 .u.nm2{font:700 56px/2 "Noto Nastaliq Urdu",serif;color:#4a1220}
+.b3 .dk .u.md{color:#f6dcc0}.b3 .dk .gl{color:#f3d08a}
+.b3 .cdp{display:grid;grid-template-columns:repeat(4,1fr);background:#2a1020;border:6px solid #e2b65a;height:100%;box-sizing:border-box;align-items:center}
+.b3 .cdp div{text-align:center}.b3 .cdp b{display:block;font:700 72px/1 "Cormorant Garamond",serif;color:#ffe2a0}.b3 .cdp span{font:600 20px Jost,Arial,sans-serif;letter-spacing:.2em;color:#f6dcc0}
+.b3 .cl{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.b3 .cl .cap{font-size:46px;color:#ffe9c2}.b3 .cl .sc{font:150px/1.1 "Great Vibes",cursive;color:#ffe2a0}.b3 .cl .u{font-size:48px;color:#ffe9c2}.b3 .cl .u.big{font-size:100px;font-weight:700;color:#ffe2a0}
+.b3-duas .sf{font-size:60px;line-height:1.3}.b3-duas .nm{font-size:100px}.b3-duas .cap{font-size:40px}.b3-duas .cap.sm{font-size:32px}.b3-duas hr{margin:14px auto}
 /* 2D fallback card if 3D is unavailable */
 #flat{display:none}
+.no3d #dock,.no3d #hint{display:none}
 .no3d #flat{display:flex;position:fixed;inset:0;z-index:5;align-items:center;justify-content:center;padding:24px;text-align:center}
 .no3d #flat div{background:#fffaf0;color:#3a2a26;border:1px solid #e3cfa4;border-radius:24px;padding:28px 22px;max-width:420px}
 .no3d #flat h1{font:52px/1 "Great Vibes";color:#7a1b2c;margin:6px 0}
@@ -143,7 +175,8 @@ body.ur .t-en{display:none}body:not(.ur) .t-ur{display:none}
   $('lang').addEventListener('click',()=>{lang=lang==='en'?'ur':'en';body.classList.toggle('ur',lang==='ur');document.documentElement.lang=lang;$('lang').textContent=lang==='ur'?'EN':'اردو';window.__3d&&window.__3d.setLang(lang);render()});
 }
 </script>
-<script src="three.min.js" defer></script>
-<script src="engine.js" defer></script>
+<script src="three.min.js?v=128" defer></script>
+<script src="css3d.js?v=128" defer></script>
+<script src="engine.js?v=20261206c" defer></script>
 </body>
 </html>
