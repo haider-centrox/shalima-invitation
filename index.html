@@ -3,628 +3,419 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#062a20">
+<meta name="theme-color" content="#e9defd">
 <title>Haider weds Areeba</title>
 <meta name="description" content="Shalima · Saturday, 9 January 2027 · 7:00 pm · Avior Marquee, Gulberg Greens">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://shalima-invitation-h-a.netlify.app/">
 <meta property="og:title" content="Haider weds Areeba 🤍">
 <meta property="og:description" content="You are invited to our Shalima · Saturday, 9 January 2027 · Avior Marquee, Gulberg Greens">
-<meta property="og:image" content="https://shalima-invitation-h-a.netlify.app/thumb-v3.jpg">
-<meta property="og:image:secure_url" content="https://shalima-invitation-h-a.netlify.app/thumb-v3.jpg">
+<meta property="og:image" content="https://shalima-invitation-h-a.netlify.app/thumb-v4.jpg">
+<meta property="og:image:secure_url" content="https://shalima-invitation-h-a.netlify.app/thumb-v4.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="preload" href="fonts/alexbrush.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/fredoka700.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:"Alex Brush";src:url(fonts/alexbrush.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Cormorant Garamond";font-weight:500;src:url(fonts/cg500.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Cormorant Garamond";font-weight:600;src:url(fonts/cg600.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Cormorant Garamond";font-weight:500;font-style:italic;src:url(fonts/cg500i.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Jost";font-weight:400;src:url(fonts/jost400.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Jost";font-weight:500;src:url(fonts/jost500.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Fredoka";font-weight:600;src:url(fonts/fredoka600.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Fredoka";font-weight:700;src:url(fonts/fredoka700.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Outfit";font-weight:400;src:url(fonts/outfit400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Outfit";font-weight:600;src:url(fonts/outfit600.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Amiri";font-weight:700;src:url(fonts/amiri700.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Noto Nastaliq Urdu";font-weight:500;src:url(fonts/nq500.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Noto Nastaliq Urdu";font-weight:700;src:url(fonts/nq700.woff2) format("woff2");font-display:swap}
-</style>
-<style>
-/* VOICE: tender, formal Pakistani wedding — Shalima evening.
-   IDEA: an embossed ivory card tied with a tasselled cord; inside, a marble Mughal arch at sunset.
-   PICTURE: SVG doors with raised floral relief + gold arch; hero arch with pietra-dura vines, chhatri over a still pool.
-   COLOUR and TYPE: ivory #f8f2e8, maroon #6e1c2c, gold #b8903f, sunset peach; Great Vibes names, Cormorant headings, Jost labels.
-   LAYOUT: phone-first single column of full-height sections: gate, hero, save the date, duas, RSVP, venue. */
-:root{--ivory:#f8f2e8;--card:#fffcf5;--maroon:#6e1c2c;--maroon2:#4a1220;--gold:#b8903f;--gold2:#f4dc9e;--ink:#3a2a26;--mute:#7a6a62;--line:#dcc79a}
+/* VOICE: playful, sweet, Gen Z desi — a Shalima invite that feels like a sticker-covered phone screen.
+   IDEA: Y2K pastel: chrome bubble letters, wobbling stickers, an OS-window date card, chat-bubble duas.
+   PICTURE: chrome "Haider ♡ Areeba" surrounded by sparkle, star, mehndi-flower and heart stickers; scrolling ticker bands.
+   COLOUR and TYPE: lilac ground, mint / butter / bubblegum accents, deep grape ink; Fredoka display, Outfit body.
+   LAYOUT: phone-first column: slide-to-open screen, hero, ticker, date window, countdown, duas chat, venue. */
+:root{--bg:#efe7ff;--lil:#cbb6ff;--lil2:#a98bff;--grape:#2b1a4a;--pur:#6b4fd8;--mint:#bff2d8;--butter:#fff1a8;--pink:#ffc6e5;--sky:#c9ecff;--white:#fffdfb}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;background:var(--ivory);color:var(--ink)}
-body{font:17px/1.55 "Jost",system-ui,sans-serif;overflow-x:clip}
+html,body{margin:0;background:var(--bg);color:var(--grape)}
+body{font:17px/1.55 "Outfit",system-ui,sans-serif;overflow-x:clip}
 body.locked{overflow:hidden;height:100svh}
-button,a,textarea{font:inherit}
-.lab{font:500 14px/1.4 "Jost",sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;justify-content:center;gap:12px;margin:0;white-space:nowrap}
-.lab::before,.lab::after{content:"";width:clamp(18px,8vw,48px);flex:none;height:1px;background:var(--gold);opacity:.8}
-h2{font:500 clamp(40px,11vw,52px)/1.05 "Cormorant Garamond",serif;color:var(--maroon);margin:10px 0 0;text-align:center}
-section{position:relative;padding:72px 22px;text-align:center}
-.wrap{max-width:520px;margin:0 auto}
-/* floating buttons */
-.fab{position:fixed;top:16px;z-index:40;width:56px;height:56px;border-radius:50%;background:rgba(110,60,70,.62);backdrop-filter:blur(6px);border:1.5px solid rgba(255,240,220,.6);color:#fff3e6;display:grid;place-items:center;cursor:pointer;padding:0}
-.fab.l{left:16px;font:500 16px "Noto Nastaliq Urdu",serif}.fab.r{right:16px}
+button,a,textarea{font:inherit;color:inherit}
+.bgdots{position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 40% at 15% 10%,#ffd9f0 0,transparent 60%),radial-gradient(55% 40% at 90% 30%,#d6fbe9 0,transparent 60%),radial-gradient(60% 50% at 50% 100%,#fff6c7 0,transparent 60%),var(--bg)}
+.bgdots::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(107,79,216,.14) 1.2px,transparent 1.3px);background-size:22px 22px}
+/* chrome bubble text */
+.chrome{font:700 clamp(62px,19vw,104px)/.92 "Fredoka",sans-serif;letter-spacing:-.01em;background:linear-gradient(180deg,#ffffff 0%,#f1eaff 22%,#b9a6ff 45%,#7f63f0 50%,#e8f7ff 54%,#ffffff 70%,#d8ccff 100%);background-size:100% 200%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:2.5px #5a3fc4;paint-order:stroke fill;filter:drop-shadow(0 5px 0 #4a2fae) drop-shadow(0 10px 18px rgba(90,63,196,.35));animation:chrome 4s ease-in-out infinite}
+@keyframes chrome{50%{background-position:0 100%}}
+/* buttons */
+.fab{position:fixed;top:14px;z-index:40;width:52px;height:52px;border-radius:18px;background:var(--white);border:2.5px solid var(--grape);box-shadow:3px 3px 0 var(--grape);display:grid;place-items:center;cursor:pointer;padding:0;color:var(--grape)}
+.fab.l{left:14px;font:600 15px "Noto Nastaliq Urdu",serif}.fab.r{right:14px}
 .fab svg{width:24px;height:24px;grid-area:1/1}.fab .off{display:none}.fab.muted .on{display:none}.fab.muted .off{display:block}
+.fab:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--grape)}
 body.locked .fab.l{display:none}
-/* GATE */
-#gate{position:fixed;inset:0;z-index:30;overflow:hidden;background:#efe5d3}
-.door{position:absolute;top:0;bottom:0;width:50%;transition:transform 1.8s cubic-bezier(.65,0,.25,1)}
-.door svg{width:100%;height:100%;display:block}
-.door.l{left:0;border-right:1px solid #d8c9ae}.door.r{right:0;border-left:1px solid #fff}
-#gate.open .door.l{transform:translateX(-102%)}#gate.open .door.r{transform:translateX(102%)}
-#gate.open{background:transparent;pointer-events:none}
-#gate.gone{display:none}
-.cord{position:absolute;left:0;right:0;top:53%;height:16px;transition:opacity .5s}
-.cord svg{width:100%;height:16px;display:block}
-#tassel{position:absolute;z-index:3;left:50%;top:calc(53% - 22px);width:120px;margin-left:-60px;touch-action:none;cursor:grab;transition:opacity .5s}
-#tassel svg{width:120px;height:auto;display:block;filter:drop-shadow(0 6px 8px rgba(80,55,20,.3))}
-#tassel .hang{transform-origin:60px 40px;animation:swing 3.2s ease-in-out infinite}
-@keyframes swing{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
-#gate.open .cord,#gate.open #tassel,#gate.open .gtxt{opacity:0}
-.gtxt{position:absolute;left:0;right:0;bottom:0;padding:36px 16px calc(28px + env(safe-area-inset-bottom));text-align:center;background:linear-gradient(transparent,rgba(248,240,226,.95) 40%);transition:opacity .5s}
-.gtxt .s{font:clamp(44px,12vw,58px)/1 "Alex Brush",cursive;color:#7a5a24;margin:0}
-.gtxt .p{font:500 13px "Jost";letter-spacing:.38em;color:#7a5a24;margin:12px 0 0}
-/* HERO */
-#hero{padding:0;height:100svh;min-height:620px;overflow:hidden}
-#hero>svg{position:absolute;inset:0;width:100%;height:100%}
-.hc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:max(19svh,120px) 20px 3svh}
-.bism{font:700 clamp(22px,6.4vw,30px)/1.6 "Amiri",serif;color:var(--maroon);margin:0}
-.names{font:clamp(64px,19vw,96px)/.95 "Alex Brush",cursive;color:var(--maroon);margin:2svh 0 0;text-shadow:0 1px 0 rgba(255,240,220,.6)}
-.names i{display:block;font-style:normal;font-size:.42em;line-height:1.3}
-.pill{margin-top:auto;background:rgba(92,28,40,.88);color:#fff3e6;border:1px solid rgba(244,220,158,.55);border-radius:999px;padding:14px 26px;font:500 clamp(15px,4.4vw,19px) "Jost";letter-spacing:.2em;white-space:nowrap}
-.place{font:500 13px "Jost";letter-spacing:.22em;color:#fff;margin:14px 0 0;text-shadow:0 1px 6px rgba(60,20,20,.7)}
-.togo{margin-top:16px;display:inline-flex;align-items:center;gap:12px;background:rgba(92,28,40,.85);color:#fff3e6;border-radius:999px;padding:11px 24px;font:500 15px "Jost";letter-spacing:.2em}
-.togo::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--gold2);box-shadow:0 0 0 6px rgba(244,220,158,.18)}
-.scroll{font:500 12px "Jost";letter-spacing:.4em;color:#fff;margin:12px 0 0;text-shadow:0 1px 6px rgba(60,20,20,.7)}
-.reclose{background:none;border:0;color:#fff;text-decoration:underline;font:500 13px "Jost";letter-spacing:.3em;margin-top:8px;min-height:44px;cursor:pointer;text-shadow:0 1px 6px rgba(60,20,20,.7)}
-/* SAVE THE DATE */
-#date{background:radial-gradient(60% 30% at 50% 0,#f3e3c0,transparent),var(--ivory)}
-.h2s{font:500 clamp(40px,11vw,52px)/1.05 "Cormorant Garamond",serif;color:var(--maroon);margin:12px 0 0}
-.dome{position:relative;max-width:420px;margin:40px auto 0;aspect-ratio:.82;display:flex;flex-direction:column;justify-content:flex-end;padding:0 18px 22%}
-.dome svg{position:absolute;inset:0;width:100%;height:100%}
-.dome>*:not(svg){position:relative}
-.dow{font:500 14px "Jost";letter-spacing:.34em;color:var(--gold);margin:0}
-.big{font:500 clamp(58px,17vw,78px)/1 "Cormorant Garamond",serif;color:var(--maroon);margin:10px 0 4px}
-.mon{font:500 18px "Jost";letter-spacing:.34em;color:var(--ink);margin:0}
-.ev{font:italic 500 clamp(22px,6.4vw,27px) "Cormorant Garamond",serif;color:var(--mute);margin:18px 0 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 40px;border-radius:999px;background:var(--maroon);color:#fff3e6;text-decoration:none;font:500 15px "Jost";letter-spacing:.18em;text-transform:uppercase;border:0;cursor:pointer;text-align:center}
-.btn.o{background:transparent;color:var(--maroon);border:1.5px solid var(--maroon)}
-.btn.g{background:var(--gold2);color:var(--maroon2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 30px;border-radius:999px;background:var(--grape);color:#fff;text-decoration:none;font:600 18px "Fredoka",sans-serif;border:2.5px solid var(--grape);box-shadow:4px 4px 0 var(--lil2);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--lil2)}
+.btn.alt{background:var(--butter);color:var(--grape);box-shadow:4px 4px 0 var(--grape)}
 .btn.w{width:100%}
-.btn:focus-visible,.fab:focus-visible,.chip:focus-visible,.step:focus-visible,.tab:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-#date .btn{margin-top:40px}
-/* DUAS */
-#duas{background:var(--ivory)}
-.card{background:var(--card);border:1.5px solid var(--line);border-radius:44px;padding:44px 22px 36px;box-shadow:0 20px 40px rgba(110,80,40,.08)}
-.chips{display:flex;flex-direction:column;align-items:center;gap:14px;margin:28px 0 22px}
-.chip{background:transparent;border:1.5px solid #d6bb7c;border-radius:999px;padding:12px 24px;min-height:48px;font:400 17px "Jost";color:var(--ink);cursor:pointer}
-.chip:active{background:#f6ebd2}
-textarea{width:100%;min-height:150px;border:1.5px solid #d6bb7c;border-radius:30px;padding:18px 22px;font:400 17px "Jost";color:var(--ink);background:#fff;resize:vertical}
-textarea:focus{outline:2px solid var(--gold);outline-offset:2px}
-.love{width:100%;margin:22px 0;min-height:66px;border:1.5px dashed var(--maroon);border-radius:999px;background:transparent;font:500 18px "Jost";color:var(--ink);cursor:pointer}
-.love b{color:var(--maroon)}
-.note{color:var(--mute);margin:18px 0 0;font-size:16px}
-/* RSVP */
-#rsvp{background:radial-gradient(80% 50% at 50% 20%,#6a1c2c,#3f0f1b);color:#fff3e6}
-#rsvp .lab{color:var(--gold2)}#rsvp .lab::before,#rsvp .lab::after{background:var(--gold2)}
-#rsvp h2{color:#fff3e6}
-.subi{font:italic 500 clamp(22px,6vw,26px)/1.5 "Cormorant Garamond",serif;color:#f3dfcf;margin:14px auto 0;max-width:20ch}
-.q{font:500 clamp(24px,7vw,28px) "Cormorant Garamond",serif;margin:34px 0 18px}
-.cnt{display:flex;align-items:center;justify-content:center;gap:22px;margin-bottom:26px}
-.step{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,240,220,.45);color:#fff3e6;font-size:30px;line-height:1;cursor:pointer}
-.cnt output{font:500 36px "Cormorant Garamond",serif;min-width:1.4em}
-.cnt span{font:500 15px "Jost";letter-spacing:.3em}
-/* VENUE */
-#venue{background:var(--ivory)}
-.tabs{display:flex;justify-content:center;gap:10px;margin:30px 0 24px}
-.tab{display:inline-flex;align-items:center;min-height:56px;padding:0 34px;border-radius:999px;background:var(--maroon);color:#fff3e6;border:0;font:500 15px "Jost";letter-spacing:.24em}
-.pin{width:50px;height:64px;margin:0 auto 8px;display:block}
-.vh{font:500 clamp(30px,8.6vw,38px)/1.15 "Cormorant Garamond",serif;color:var(--ink);margin:6px 0 8px}
-.vt{font:italic 500 clamp(22px,6vw,26px) "Cormorant Garamond",serif;color:var(--mute);margin:0 0 26px}
-.vb{display:flex;flex-direction:column;align-items:center;gap:16px}
-foot{display:block}
-.end{padding:60px 22px 90px;text-align:center}
-.end p{font:italic 500 22px "Cormorant Garamond",serif;color:var(--mute);margin:0}
-.end .sig{font:52px/1.1 "Alex Brush",cursive;color:var(--maroon);margin-top:8px}
-/* petals */
-#petals{position:fixed;inset:0;pointer-events:none;z-index:35;overflow:hidden}
-.pt{position:absolute;top:-30px;border-radius:50%;opacity:.85;animation:fall linear infinite}
-@keyframes fall{to{transform:translate3d(var(--dx),110vh,0) rotate(540deg)}}
-/* reveal */
-.rv{opacity:0;transform:translateY(22px);transition:opacity 1s,transform 1s}.rv.on{opacity:1;transform:none}
+.btn svg{width:20px;height:20px}
+.btn:focus-visible,.fab:focus-visible,.chip:focus-visible,#knob:focus-visible{outline:3px solid var(--pur);outline-offset:3px}
+/* stickers */
+.stk{position:absolute;pointer-events:auto;cursor:pointer;filter:drop-shadow(2px 3px 0 rgba(43,26,74,.25));animation:wob 3.4s ease-in-out infinite;transform-origin:center}
+.stk.spin{animation:spinme .7s ease}
+@keyframes wob{0%,100%{transform:rotate(var(--r,0deg)) translateY(0)}50%{transform:rotate(calc(var(--r,0deg) + 8deg)) translateY(-6px)}}
+@keyframes spinme{to{transform:rotate(360deg) scale(1.15)}}
+.tag{position:absolute;font:700 15px/1 "Fredoka";padding:9px 14px;border-radius:12px;border:2.5px solid var(--grape);box-shadow:3px 3px 0 var(--grape);white-space:nowrap}
+/* OPENER */
+#gate{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;background:inherit;transition:opacity .7s,transform .9s cubic-bezier(.7,0,.2,1),filter .7s}
+#gate .bgdots{position:absolute;z-index:-1}
+#gate.open{opacity:0;transform:scale(1.25);filter:blur(10px);pointer-events:none}
+#gate.gone{display:none}
+.env{position:relative;width:min(300px,78vw);aspect-ratio:1.35;margin-bottom:34px}
+.env svg.e{width:100%;height:100%;overflow:visible}
+.env .flap{transform-origin:50% 0;transition:transform .7s ease}
+#gate.open .env .flap{transform:rotateX(180deg)}
+.you{font:700 clamp(38px,11vw,54px)/1 "Fredoka";margin:0;color:var(--grape)}
+.you span{display:inline-block;animation:hop 1.6s ease-in-out infinite}
+@keyframes hop{50%{transform:translateY(-6px)}}
+.sub{font:500 17px "Outfit";margin:10px 0 26px;opacity:.75}
+.slider{position:relative;width:min(300px,82vw);height:66px;border-radius:999px;background:var(--white);border:2.5px solid var(--grape);box-shadow:4px 4px 0 var(--grape);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.slider .fill{position:absolute;inset:0;width:0;background:linear-gradient(90deg,var(--pink),var(--lil),var(--mint));transition:width .25s}
+.slider .txt{position:absolute;inset:0;display:grid;place-items:center;padding-left:56px;font:600 17px "Fredoka";background:linear-gradient(90deg,var(--grape) 0%,var(--grape) 40%,#b9a6ff 50%,var(--grape) 60%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:slidetxt 2.4s linear infinite}
+@keyframes slidetxt{from{background-position:100% 0}to{background-position:-100% 0}}
+#knob{position:absolute;left:5px;top:5px;width:52px;height:52px;border-radius:50%;background:var(--pur);border:2.5px solid var(--grape);display:grid;place-items:center;color:#fff;cursor:grab;transition:left .25s}
+#knob svg{width:24px;height:24px}
+/* HERO */
+#hero{position:relative;min-height:100svh;padding:96px 18px 40px;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden}
+.bism{font:700 clamp(20px,6vw,26px)/1.7 "Amiri",serif;color:var(--pur);margin:0}
+.kick{font:600 15px "Fredoka";letter-spacing:.08em;background:var(--white);border:2.5px solid var(--grape);border-radius:999px;padding:6px 16px;margin:14px 0 18px;box-shadow:3px 3px 0 var(--grape)}
+.names{margin:6px 0 0;text-align:center;width:100%}
+.names .chrome{display:block}
+.names .hrt{display:block;width:58px;height:52px;margin:6px auto 4px;animation:beat 1.2s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+.info{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:28px 0 0}
+.pill{font:600 17px/1 "Fredoka";padding:13px 18px;border-radius:999px;border:2.5px solid var(--grape);box-shadow:3px 3px 0 var(--grape);white-space:nowrap}
+.p1{background:var(--butter)}.p2{background:var(--mint)}.p3{background:var(--pink)}
+.togo{margin-top:20px;font:600 16px "Fredoka";display:inline-flex;align-items:center;gap:10px}
+.togo i{width:12px;height:12px;border-radius:50%;background:#ff5fa8;box-shadow:0 0 0 0 rgba(255,95,168,.6);animation:ping 1.6s infinite}
+@keyframes ping{to{box-shadow:0 0 0 12px rgba(255,95,168,0)}}
+.scrolly{margin-top:auto;padding-top:26px;font:600 14px "Fredoka";opacity:.7;display:flex;flex-direction:column;align-items:center;gap:6px}
+.scrolly svg{width:22px;height:22px;animation:hop 1.4s ease-in-out infinite}
+.reclose{background:none;border:0;text-decoration:underline;font:500 14px "Outfit";min-height:44px;cursor:pointer;opacity:.6}
+/* TICKER */
+.ticker{overflow:hidden;border-block:2.5px solid var(--grape);background:var(--grape);color:var(--butter);transform:rotate(-2deg);margin:10px -10px}
+.ticker.b{background:var(--pink);color:var(--grape);transform:rotate(1.5deg)}
+.track{display:flex;width:max-content;animation:tick 22s linear infinite}
+.ticker.b .track{animation-direction:reverse}
+.track span{font:700 22px/1 "Fredoka";padding:14px 0;white-space:nowrap}
+@keyframes tick{to{transform:translateX(-50%)}}
+/* SECTIONS */
+section{position:relative;padding:64px 18px;text-align:center}
+.wrap{max-width:480px;margin:0 auto}
+h2{font:700 clamp(36px,10.5vw,48px)/1.02 "Fredoka";margin:0 0 6px;color:var(--grape)}
+h2 em{font-style:normal;background:linear-gradient(transparent 58%,var(--butter) 58%);padding:0 4px}
+.lead{margin:0 0 26px;opacity:.75}
+/* window card */
+.win{background:var(--white);border:2.5px solid var(--grape);border-radius:20px;box-shadow:6px 6px 0 var(--grape);overflow:hidden;text-align:left}
+.bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:var(--lil);border-bottom:2.5px solid var(--grape);font:600 14px "Fredoka"}
+.bar i{width:13px;height:13px;border-radius:50%;border:2px solid var(--grape)}
+.bar i:nth-child(1){background:#ff8fb8}.bar i:nth-child(2){background:var(--butter)}.bar i:nth-child(3){background:var(--mint)}
+.bar b{margin-left:auto;font-weight:600}
+.wbody{padding:22px 20px 24px;text-align:center}
+.dd{display:flex;justify-content:center;align-items:flex-end;gap:12px}
+.dd .n{font:700 clamp(84px,26vw,112px)/.85 "Fredoka";color:var(--pur);-webkit-text-stroke:2px var(--grape);paint-order:stroke fill;text-shadow:4px 4px 0 var(--pink)}
+.dd .m{text-align:left;font:700 22px/1.1 "Fredoka";padding-bottom:8px}
+.dd .m small{display:block;font:600 15px "Outfit";opacity:.65}
+.times{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0 18px}
+.times div{border:2.5px solid var(--grape);border-radius:16px;padding:10px;background:var(--mint)}
+.times div+div{background:var(--butter)}
+.times b{display:block;font:700 22px "Fredoka"}
+.times span{font:600 14px "Outfit";opacity:.7}
+.ev{display:inline-block;font:700 18px "Fredoka";background:var(--pink);border:2.5px solid var(--grape);border-radius:10px;padding:4px 12px;transform:rotate(-3deg)}
+/* countdown */
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.cd div{border:2.5px solid var(--grape);border-radius:18px;padding:14px 0 10px;box-shadow:4px 4px 0 var(--grape)}
+.cd div:nth-child(1){background:var(--lil);--r:-3deg}.cd div:nth-child(2){background:var(--mint);--r:2deg}.cd div:nth-child(3){background:var(--butter);--r:-2deg}.cd div:nth-child(4){background:var(--pink);--r:3deg}
+.cd div{transform:rotate(var(--r))}
+.cd strong{display:block;font:700 clamp(30px,9vw,42px)/1 "Fredoka"}
+.cd strong.pop{animation:popn .35s}
+@keyframes popn{50%{transform:scale(1.25)}}
+.cd small{font:600 13px "Outfit"}
+/* chat duas */
+.chat{background:var(--white);border:2.5px solid var(--grape);border-radius:26px;box-shadow:6px 6px 0 var(--grape);padding:18px 14px 16px;text-align:left}
+.chead{display:flex;align-items:center;gap:10px;padding:0 4px 14px;border-bottom:2px dashed rgba(43,26,74,.25);margin-bottom:14px}
+.av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--lil));border:2.5px solid var(--grape);display:grid;place-items:center;font:700 15px "Fredoka"}
+.chead b{font:700 17px "Fredoka";display:block}.chead small{opacity:.6;font-size:14px}
+.msgs{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-bottom:12px}
+.chip{max-width:85%;text-align:left;background:#efe7ff;border:2px solid var(--grape);border-radius:20px 20px 20px 6px;padding:10px 14px;font:500 16px "Outfit";cursor:pointer;transition:transform .15s,background .2s}
+.chip:active{transform:scale(.97)}.chip.sel{background:var(--mint)}
+.mine{align-self:flex-end;background:var(--pur);color:#fff;border:2px solid var(--grape);border-radius:20px 20px 6px 20px;padding:10px 14px;max-width:85%;font:500 16px "Outfit";display:none}
+.mine.show{display:block;animation:pin .3s ease}
+@keyframes pin{from{transform:scale(.6);opacity:0}}
+.type{display:flex;gap:8px;align-items:flex-end}
+textarea{flex:1;min-height:52px;max-height:160px;border:2.5px solid var(--grape);border-radius:24px;padding:13px 16px;font:400 16px "Outfit";background:#faf7ff;resize:none}
+textarea:focus{outline:3px solid var(--lil);outline-offset:1px}
+.love{width:100%;margin:14px 0;min-height:56px;border:2.5px dashed var(--grape);border-radius:999px;background:var(--pink);font:600 17px "Fredoka";cursor:pointer}
+.love.pop{animation:popn .35s}
+.heart{position:fixed;pointer-events:none;z-index:37;font:700 26px "Fredoka";animation:hrise 1.5s ease-out forwards}
+@keyframes hrise{to{transform:translate(var(--hx),-170px) scale(1.5) rotate(var(--hr));opacity:0}}
+/* venue */
+.venue{background:var(--white);border:2.5px solid var(--grape);border-radius:26px;box-shadow:6px 6px 0 var(--grape);padding:26px 20px;position:relative}
+.pin{width:64px;height:64px;margin:-58px auto 8px;display:block;animation:hop 1.8s ease-in-out infinite}
+.vh{font:700 28px/1.1 "Fredoka";margin:6px 0}
+.vt{opacity:.7;margin:0 0 20px}
+.vb{display:flex;flex-direction:column;gap:14px}
+.end{padding:50px 18px 90px;text-align:center}
+.end p{margin:0;font:600 18px "Fredoka";opacity:.7}
+.end .sig{font:700 40px/1.1 "Fredoka";opacity:1;margin-top:6px}
+/* fx */
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:36}
+#prog{position:fixed;left:0;top:0;height:5px;width:100%;transform-origin:0 50%;transform:scaleX(0);z-index:41;background:linear-gradient(90deg,var(--pink),var(--lil2),var(--mint),var(--butter))}
+.rv{opacity:0;transform:translateY(26px) scale(.96);transition:opacity .8s,transform .8s cubic-bezier(.2,1.4,.4,1)}.rv.on{opacity:1;transform:none}
+.cd div.rv.on{transform:rotate(var(--r))}
+/* hero entrance */
+.ent{opacity:0;transform:scale(.4) rotate(-8deg)}
+.in .ent{animation:boing .9s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes boing{to{opacity:1;transform:none}}
+.in .d1{animation-delay:.15s}.in .d2{animation-delay:.35s}.in .d3{animation-delay:.55s}.in .d4{animation-delay:.75s}.in .d5{animation-delay:.95s}
 /* Urdu */
 body.ur .t-en{display:none}body:not(.ur) .t-ur{display:none}
-.t-ur{font-family:"Noto Nastaliq Urdu",serif;letter-spacing:0!important;text-transform:none}
-body.ur .lab{letter-spacing:0;font:500 16px/2 "Noto Nastaliq Urdu",serif}
-body.ur h2,body.ur .h2s{font:700 clamp(28px,8vw,36px)/2 "Noto Nastaliq Urdu",serif}
-body.ur .names{font:700 clamp(40px,12vw,56px)/1.9 "Noto Nastaliq Urdu",serif}
-body.ur .ev,body.ur .vt,body.ur .subi,body.ur .q{font:500 19px/2.2 "Noto Nastaliq Urdu",serif}
-body.ur .btn,body.ur .tab,body.ur .togo,body.ur .pill,body.ur .place,body.ur .dow,body.ur .mon,body.ur .scroll,body.ur .reclose{letter-spacing:0}
-body.ur .chip,body.ur .love,body.ur .note,body.ur textarea{font-family:"Noto Nastaliq Urdu",serif;font-size:15px;line-height:2.1}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#petals{display:none}}
-</style>
-
-<style>
-/* ===== PREMIUM LAYER ===== */
-:root{--foil:linear-gradient(100deg,#9a7330 0%,#e9cf86 22%,#fff4cf 32%,#c9a24e 46%,#8d6a26 60%,#e9cf86 78%,#b8903f 100%)}
-/* gold foil labels */
-.lab span{background:var(--foil);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 6s linear infinite}
-#rsvp .lab span{background-image:linear-gradient(100deg,#e9cf86,#fff6d8 30%,#f4dc9e 50%,#fff6d8 70%,#e9cf86)}
-@keyframes foil{to{background-position:-220% 0}}
-/* damask texture on ivory sections */
-#date,#duas,#venue,#count,.end{background-image:radial-gradient(60% 30% at 50% 0,rgba(243,227,192,.7),transparent),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23c9a24e' stroke-opacity='.13'%3E%3Cpath d='M32 4c8 10 8 18 0 28c-8-10-8-18 0-28zM32 60c8-10 8-18 0-28c-8 10-8 18 0 28zM4 32c10-8 18-8 28 0c-10 8-18 8-28 0zM60 32c-10-8-18-8-28 0c10 8 18 8 28 0z'/%3E%3Ccircle cx='32' cy='32' r='3'/%3E%3C/g%3E%3C/svg%3E")}
-/* 3D swinging doors */
-#gate{perspective:1500px}
-.door{transition:transform 2.2s cubic-bezier(.7,0,.2,1),filter 2.2s;will-change:transform}
-.door.l{transform-origin:left center}.door.r{transform-origin:right center}
-#gate.open .door.l{transform:rotateY(-104deg);filter:brightness(.75)}
-#gate.open .door.r{transform:rotateY(104deg);filter:brightness(.75)}
-.door::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,.0),rgba(120,90,40,.08))}
-.door.r::after{transform:scaleX(-1)}
-#gate::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:linear-gradient(transparent,#fff6d8,transparent);opacity:0;z-index:1;pointer-events:none;transition:opacity .4s}
-#gate.open::before{opacity:1;animation:seam 1s ease-out forwards}
-@keyframes seam{0%{box-shadow:0 0 0 0 #fff2c4}60%{box-shadow:0 0 60px 30px #fff2c4}100%{box-shadow:0 0 120px 80px rgba(255,242,196,0);opacity:0}}
-#tassel .hang{animation:swing 3.2s ease-in-out infinite,glint 3.2s ease-in-out infinite}
-@keyframes glint{50%{filter:drop-shadow(0 0 10px rgba(255,230,160,.7))}}
-.gtxt .s{background:var(--foil);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 5s linear infinite}
-/* light burst */
-#burst{position:fixed;left:50%;top:50%;width:60vmax;height:60vmax;margin:-30vmax 0 0 -30vmax;border-radius:50%;pointer-events:none;z-index:31;opacity:0;background:radial-gradient(circle,#fffaf0 0%,rgba(255,236,180,.85) 25%,rgba(244,210,140,.35) 50%,transparent 70%)}
-#burst.go{animation:burst 1.8s cubic-bezier(.2,.7,.2,1) forwards}
-@keyframes burst{0%{opacity:0;transform:scale(.1)}25%{opacity:1}100%{opacity:0;transform:scale(2.6)}}
-#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:36}
-#prog{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);z-index:41;background:var(--foil);box-shadow:0 0 8px rgba(233,207,134,.8)}
-/* hero life */
-#hero>svg{animation:kb 14s ease-out both}
-@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
-.sunglow{transform-box:fill-box;transform-origin:center;animation:sunp 5s ease-in-out infinite}
-@keyframes sunp{50%{transform:scale(1.18);opacity:.85}}
-.birds{animation:fly 22s linear infinite}
-@keyframes fly{from{transform:translate(-60px,500px)}to{transform:translate(460px,430px)}}
-.birds path{animation:flap .6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
-@keyframes flap{to{transform:scaleY(.4)}}
-.clouds{animation:drift 40s linear infinite alternate}
-@keyframes drift{to{transform:translateX(40px)}}
-.ripple{stroke-dasharray:30 14;animation:rip 3s linear infinite}
-@keyframes rip{to{stroke-dashoffset:-88}}
-/* names: handwriting reveal + gold foil sweep */
-.names{text-align:center;width:100%;text-shadow:none;filter:drop-shadow(0 2px 6px rgba(255,240,215,.9))}
-.names>span{display:block;background:linear-gradient(100deg,#6e1c2c 0%,#6e1c2c 38%,#d9b264 46%,#fff0c8 50%,#d9b264 54%,#6e1c2c 62%,#6e1c2c 100%);background-size:300% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent}
-.names i{color:transparent}
-.names.rv{opacity:1;transform:none;clip-path:inset(0 100% 0 0);transition:none}
-.names.rv.on{animation:write 2.6s cubic-bezier(.5,0,.3,1) .3s forwards,shine 5s ease-in-out 3s infinite}
-.names.rv.on>span{animation:shine 5s ease-in-out 3s infinite}
-@keyframes write{to{clip-path:inset(0 0 0 0)}}
-@keyframes shine{0%{background-position:100% 0}60%,100%{background-position:0 0}}
-body.ur .names.rv{clip-path:inset(0 0 0 100%)}
-.bism.rv.on{animation:glow 4s ease-in-out 1s infinite}
-@keyframes glow{50%{text-shadow:0 0 18px rgba(233,191,116,.9)}}
-#hero .pill,#hero .togo{position:relative;overflow:hidden}
-#hero .pill::after,#hero .togo::after,.btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,250,230,.55),transparent);transform:skewX(-20deg);animation:sweep 4.5s ease-in-out infinite}
-@keyframes sweep{0%,60%{left:-60%}100%{left:130%}}
-.btn{position:relative;overflow:hidden;box-shadow:0 10px 24px rgba(110,28,44,.22)}
-.btn.o{box-shadow:none}.btn.o::after{background:linear-gradient(100deg,transparent,rgba(201,162,78,.35),transparent)}
-.btn:active{transform:scale(.97)}
-.togo::before{animation:pulse2 2s ease-in-out infinite}
-@keyframes pulse2{50%{box-shadow:0 0 0 10px rgba(244,220,158,0)}}
-.scroll::after{content:"";display:block;width:1px;height:28px;margin:8px auto 0;background:linear-gradient(#fff,transparent);animation:drop 1.8s ease-in-out infinite}
-@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-/* reveals: blur to sharp */
-.rv{filter:blur(8px);transition:opacity 1.1s,transform 1.1s cubic-bezier(.2,.7,.2,1),filter 1.1s}.rv.on{filter:none}
-.names.rv{filter:drop-shadow(0 2px 6px rgba(255,240,215,.9))}
-/* dome outline draws in */
-.domeline{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.6s ease .3s}
-.dome.on .domeline{stroke-dashoffset:0}
-.dome{animation:float 6s ease-in-out infinite}
-@keyframes float{50%{translate:0 -6px}}
-/* gold animated border on cards */
-.card{position:relative;isolation:isolate;border-color:transparent}
-.card::before{content:"";position:absolute;inset:-1.5px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--a,0deg),#e9cf86,#8d6a26,#fff4cf,#c9a24e,#8d6a26,#e9cf86);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;z-index:-1;animation:spin 8s linear infinite}
-@property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
-@keyframes spin{to{--a:360deg}}
-.chip{transition:background .3s,transform .3s,border-color .3s}
-.chip:hover,.chip:active{transform:translateY(-2px);border-color:#b8903f;background:#fbf3e0}
-.love.pop{animation:lpop .4s}
-@keyframes lpop{50%{transform:scale(1.04)}}
-.heart{position:fixed;pointer-events:none;z-index:37;font-size:26px;color:#c0394f;animation:hrise 1.6s ease-out forwards}
-@keyframes hrise{to{transform:translate(var(--hx),-160px) scale(1.6) rotate(var(--hr));opacity:0}}
-/* RSVP velvet */
-#rsvp{background:radial-gradient(70% 45% at 50% 18%,#7a2234,transparent 70%),radial-gradient(120% 80% at 50% 100%,#2e0a13,#4a1220 60%,#5a1727);overflow:hidden}
-#rsvp::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath d='M40 6c10 14 10 22 0 34c-10-12-10-20 0-34zM40 74c10-14 10-22 0-34c-10 12-10 20 0 34z' fill='none' stroke='%23f4dc9e' stroke-opacity='.08'/%3E%3C/svg%3E");pointer-events:none}
-#rsvp .wrap{position:relative}
-.step{transition:transform .2s,background .2s}.step:active{transform:scale(.9);background:rgba(244,220,158,.2)}
-.cnt output.bump{animation:bump .35s}
-@keyframes bump{50%{transform:scale(1.35);color:#f4dc9e}}
-/* FLIP COUNTDOWN */
-#count{padding-top:40px}
-.flips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:34px auto 0;max-width:420px}
-.fu{display:flex;flex-direction:column;align-items:center;gap:10px}
-.fc{position:relative;width:100%;aspect-ratio:.82;perspective:400px;border-radius:14px;background:linear-gradient(#5a1727,#3f0f1b);box-shadow:0 14px 28px rgba(74,18,32,.3),inset 0 0 0 1px rgba(244,220,158,.35)}
-.fc::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.45);box-shadow:0 1px 0 rgba(255,255,255,.08)}
-.fc b{position:absolute;inset:0;display:grid;place-items:center;font:600 clamp(30px,9vw,44px)/1 "Cormorant Garamond",serif;background:linear-gradient(#fff4cf,#e9cf86 55%,#b8903f);-webkit-background-clip:text;background-clip:text;color:transparent}
-.fc.flip b{animation:flip .6s cubic-bezier(.3,.1,.3,1)}
-@keyframes flip{0%{transform:rotateX(0)}50%{transform:rotateX(-90deg);opacity:.3}100%{transform:rotateX(0)}}
-.fu small{font:500 12px "Jost";letter-spacing:.28em;color:var(--gold);text-transform:uppercase}
-body.ur .fu small{letter-spacing:0;font:500 13px/2 "Noto Nastaliq Urdu",serif}
-.end .sig{background:var(--foil);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 6s linear infinite}
-@media(prefers-reduced-motion:reduce){.names.rv{clip-path:none}.rv{filter:none}#fx,#burst{display:none}}
-</style>
-<style>
-/* ===== ROYAL EMERALD & GOLD THEME ===== */
-:root{--em:#0b3b2e;--em2:#062a20;--em3:#11513e;--gold:#d4af5a;--gold2:#f3dc9c;--ivory:#f6efe0;--mute:#b9cbbf;--foil:linear-gradient(100deg,#a8802f 0%,#f3dc9c 22%,#fff6d8 32%,#d4af5a 46%,#9b7428 60%,#f3dc9c 78%,#c9a24e 100%)}
-html,body{background:var(--em2);color:var(--ivory)}
-#gate{background:#0b3b2e}
-.door.l{border-right:1px solid #062a20}.door.r{border-left:1px solid #1f6b52}
-.door::after{background:linear-gradient(90deg,rgba(255,255,255,0),rgba(0,0,0,.18))}
-.gtxt{background:linear-gradient(transparent,rgba(6,42,32,.96) 45%)}
-.gtxt .p{color:var(--gold2)}
-#gate::before{background:linear-gradient(transparent,#fff2c4,transparent)}
-.fab{background:rgba(6,42,32,.6);border-color:rgba(243,220,156,.7);color:var(--gold2)}
-/* hero */
-.bism{color:var(--gold2);text-shadow:0 0 14px rgba(212,175,90,.35)}
-.names{filter:drop-shadow(0 2px 10px rgba(0,0,0,.45))}
-.names.rv{filter:drop-shadow(0 2px 10px rgba(0,0,0,.45))}
-.names>span{background:linear-gradient(100deg,#d4af5a 0%,#f3dc9c 30%,#fff8e2 46%,#fffdf4 50%,#fff8e2 54%,#f3dc9c 70%,#c9a24e 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
-.names i{color:transparent}
-.pill,.togo{background:rgba(6,42,32,.72);border:1px solid rgba(243,220,156,.6);color:var(--gold2);backdrop-filter:blur(4px)}
-.place,.scroll,.reclose{color:var(--ivory)}
-.tw{animation:tw 3.5s ease-in-out infinite}
-@keyframes tw{50%{opacity:.2}}
-.shoot{stroke-dasharray:44 400;stroke-dashoffset:44;animation:shoot 7s ease-in 2s infinite}
-@keyframes shoot{0%{stroke-dashoffset:44;opacity:1}8%{stroke-dashoffset:-360;opacity:0}100%{stroke-dashoffset:-360;opacity:0}}
-.lan{transform-box:fill-box;transform-origin:50% 0;animation:sway 4s ease-in-out infinite}
-@keyframes sway{50%{transform:rotate(4deg)}}
-.diyas circle{animation:flick 1.8s ease-in-out infinite alternate}
-@keyframes flick{to{opacity:.55}}
-/* sections */
-#date,#duas,#venue,#count,.end{background-color:var(--em2);background-image:radial-gradient(70% 35% at 50% 0,rgba(212,175,90,.14),transparent),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23d4af5a' stroke-opacity='.09'%3E%3Cpath d='M32 4c8 10 8 18 0 28c-8-10-8-18 0-28zM32 60c8-10 8-18 0-28c-8 10-8 18 0 28zM4 32c10-8 18-8 28 0c-10 8-18 8-28 0zM60 32c-10-8-18-8-28 0c10 8 18 8 28 0z'/%3E%3Ccircle cx='32' cy='32' r='3'/%3E%3C/g%3E%3C/svg%3E")}
-#count,#venue{background-color:#072f24}
-.lab::before,.lab::after{background:var(--gold)}
-h2,.h2s{background:var(--foil);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 7s linear infinite}
-body.ur h2,body.ur .h2s{padding:0 4px}
-.dome svg #dg stop:first-child{stop-color:#13513e}.dome svg #dg stop:last-child{stop-color:#072a20}
-.dow{color:var(--gold)}.mon{color:var(--ivory)}.ev{color:var(--mute)}
-.big{background:var(--foil);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 6s linear infinite}
-.btn{background:linear-gradient(180deg,#f3dc9c,#c9a24e);color:#062a20;box-shadow:0 10px 26px rgba(0,0,0,.35)}
-.btn.o{background:transparent;color:var(--gold2);border:1.5px solid var(--gold)}
-.btn::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent)}
-.card{background:linear-gradient(180deg,rgba(19,81,62,.85),rgba(8,46,35,.92));box-shadow:0 24px 50px rgba(0,0,0,.35)}
-.chip{border-color:rgba(212,175,90,.7);color:var(--ivory)}
-.chip:hover,.chip:active{background:rgba(212,175,90,.14);border-color:var(--gold2)}
-textarea{background:rgba(3,23,18,.55);color:var(--ivory);border-color:rgba(212,175,90,.6)}
-textarea::placeholder{color:#8fa99a}
-.love{border-color:var(--gold);color:var(--ivory)}.love b{color:var(--gold2)}
-.heart{color:#f3dc9c}
-.note{color:var(--mute)}
-.fc{background:linear-gradient(#0f4a39,#05211a);box-shadow:0 14px 28px rgba(0,0,0,.4),inset 0 0 0 1px rgba(243,220,156,.45)}
-.fu small{color:var(--gold)}
-.tab{background:linear-gradient(180deg,#f3dc9c,#c9a24e);color:#062a20}
-.vh{color:var(--ivory)}.vt{color:var(--mute)}
-.end p{color:var(--mute)}
-#prog{box-shadow:0 0 10px rgba(243,220,156,.9)}
+.t-ur{font-family:"Noto Nastaliq Urdu",serif;line-height:2.1;letter-spacing:0}
+body.ur .chrome{font:700 clamp(46px,14vw,68px)/1.9 "Noto Nastaliq Urdu",serif;-webkit-text-stroke:0;background:none;color:#6b4fd8;filter:drop-shadow(3px 3px 0 #ffc6e5) drop-shadow(0 8px 16px rgba(90,63,196,.3))}
+body.ur h2{font:700 clamp(26px,8vw,34px)/2 "Noto Nastaliq Urdu",serif}
+body.ur .pill,body.ur .kick,body.ur .btn,body.ur .love,body.ur .chip,body.ur .mine,body.ur textarea,body.ur .you,body.ur .sub,body.ur .slider .txt,body.ur .times span,body.ur .cd small,body.ur .vt,body.ur .lead,body.ur .ev,body.ur .end p{font-family:"Noto Nastaliq Urdu",serif;line-height:2}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ent{opacity:1;transform:none}#fx{display:none}}
 </style>
 </head>
 <body class="locked">
+<div class="bgdots" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <!-- embossed floral motif -->
-    <g id="fl"><ellipse cy="-7" rx="3.6" ry="7"/><ellipse cy="-7" rx="3.6" ry="7" transform="rotate(72)"/><ellipse cy="-7" rx="3.6" ry="7" transform="rotate(144)"/><ellipse cy="-7" rx="3.6" ry="7" transform="rotate(216)"/><ellipse cy="-7" rx="3.6" ry="7" transform="rotate(288)"/><circle r="3"/></g>
-    <path id="lf" d="M0 0C6-6 15-6 22 0C15 6 6 6 0 0Z"/>
-    <g id="vine">
-      <path d="M50 200C26 168 74 136 50 100C26 64 74 34 50 0" fill="none" stroke-width="2.4"/>
-      <use href="#lf" transform="translate(44 172) rotate(-150)"/><use href="#lf" transform="translate(56 150) rotate(-30)"/>
-      <use href="#lf" transform="translate(42 118) rotate(-160)"/><use href="#lf" transform="translate(58 82) rotate(-20)"/>
-      <use href="#lf" transform="translate(42 46) rotate(-150)"/><use href="#lf" transform="translate(58 22) rotate(-30)"/>
-      <use href="#fl" transform="translate(22 140) scale(1.25)"/><use href="#fl" transform="translate(80 104) scale(1.5)"/>
-      <use href="#fl" transform="translate(22 60) scale(1.1)"/><use href="#fl" transform="translate(78 18) scale(1.2)"/>
-    </g>
-    <g id="emb"><use href="#vine" transform="translate(.9 1.1)" fill="#041f17" stroke="#041f17"/><use href="#vine" transform="translate(-.7 -.8)" fill="#2f8a68" stroke="#2f8a68"/><use href="#vine" fill="#11513e" stroke="#11513e"/></g>
-    <g id="gvine" fill="none" stroke="#b8903f" stroke-width="1.1"><path d="M10 0C0 20 20 30 10 50C0 70 20 80 10 100"/><use href="#lf" transform="translate(10 18) rotate(-40) scale(.55)" fill="none"/><use href="#lf" transform="translate(10 62) rotate(-140) scale(.55)" fill="none"/><use href="#fl" transform="translate(18 40) scale(.55)" fill="none"/><use href="#fl" transform="translate(3 88) scale(.55)" fill="none"/></g>
-    <path id="bud" d="M0 0C-9-6-8-18 0-24C8-18 9-6 0 0ZM0 0C-14-2-16-12-12-16C-8-8-4-4 0 0ZM0 0C14-2 16-12 12-16C8-8 4-4 0 0Z" fill="#c9a24e" stroke="#8d6a26" stroke-width=".6"/>
-    <!-- pietra dura inlay -->
-    <g id="pd" opacity=".9"><circle r="5" fill="#d4af5a"/><g fill="#b8903f"><ellipse cy="-9" rx="3.5" ry="6"/><ellipse cy="9" rx="3.5" ry="6"/><ellipse cx="-9" rx="6" ry="3.5"/><ellipse cx="9" rx="6" ry="3.5"/></g><circle r="2.4" fill="#fff1c4"/><path d="M-4-16C-12-22-16-16-14-12M4 16C12 22 16 16 14 12" stroke="#4fa07e" stroke-width="1.4" fill="none"/></g>
+    <linearGradient id="chr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#cbbcff"/><stop offset=".5" stop-color="#7f63f0"/><stop offset=".56" stop-color="#e8f7ff"/><stop offset="1" stop-color="#b9a6ff"/></linearGradient>
+    <linearGradient id="pk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3f2"/><stop offset=".5" stop-color="#ff7fbd"/><stop offset=".56" stop-color="#ffd0e8"/><stop offset="1" stop-color="#ff9ccb"/></linearGradient>
+    <symbol id="spark" viewBox="-20 -20 40 40"><path d="M0-19C2-6 6-2 19 0C6 2 2 6 0 19C-2 6-6 2-19 0C-6-2-2-6 0-19Z" fill="#fff1a8" stroke="#2b1a4a" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+    <symbol id="star" viewBox="-22 -22 44 44"><path d="M0-19L5.6-6.6 19-5.9 8.6 2.9 12 16 0 8.6-12 16-8.6 2.9-19-5.9-5.6-6.6Z" fill="#bff2d8" stroke="#2b1a4a" stroke-width="2.4" stroke-linejoin="round"/></symbol>
+    <symbol id="flower" viewBox="-24 -24 48 48"><g fill="#ffc6e5" stroke="#2b1a4a" stroke-width="2.2"><circle cy="-11" r="8"/><circle cx="10.5" cy="-3.4" r="8"/><circle cx="6.5" cy="9" r="8"/><circle cx="-6.5" cy="9" r="8"/><circle cx="-10.5" cy="-3.4" r="8"/></g><circle r="6" fill="#fff1a8" stroke="#2b1a4a" stroke-width="2.2"/><g fill="#2b1a4a"><circle cx="0" cy="-12" r="1.4"/><circle cx="11" cy="-3.6" r="1.4"/><circle cx="7" cy="9.6" r="1.4"/><circle cx="-7" cy="9.6" r="1.4"/><circle cx="-11" cy="-3.6" r="1.4"/></g></symbol>
+    <symbol id="heart" viewBox="-26 -24 52 46"><path d="M0 20C-24 4-26-10-18-17C-11-23-3-19 0-12C3-19 11-23 18-17C26-10 24 4 0 20Z" fill="url(#pk)" stroke="#2b1a4a" stroke-width="2.4" stroke-linejoin="round"/><path d="M-14-12C-11-15-7-15-5-12" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="cheart" viewBox="-26 -24 52 46"><path d="M0 20C-24 4-26-10-18-17C-11-23-3-19 0-12C3-19 11-23 18-17C26-10 24 4 0 20Z" fill="url(#chr)" stroke="#2b1a4a" stroke-width="2.4" stroke-linejoin="round"/><path d="M-14-12C-11-15-7-15-5-12" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="smile" viewBox="-22 -22 44 44"><circle r="19" fill="#fff1a8" stroke="#2b1a4a" stroke-width="2.4"/><circle cx="-6" cy="-4" r="2.4" fill="#2b1a4a"/><circle cx="6" cy="-4" r="2.4" fill="#2b1a4a"/><path d="M-8 5Q0 13 8 5" stroke="#2b1a4a" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="-11" cy="4" rx="3" ry="2" fill="#ffc6e5"/><ellipse cx="11" cy="4" rx="3" ry="2" fill="#ffc6e5"/></symbol>
+    <symbol id="ring" viewBox="-24 -26 48 52"><circle cy="8" r="14" fill="none" stroke="#2b1a4a" stroke-width="6"/><circle cy="8" r="14" fill="none" stroke="#fff1a8" stroke-width="3"/><path d="M-8-10L0-22 8-10 0-4Z" fill="#c9ecff" stroke="#2b1a4a" stroke-width="2.2" stroke-linejoin="round"/></symbol>
   </defs>
 </svg>
 
 <button class="fab l" id="lang" type="button" aria-label="Urdu">اردو</button>
 <button class="fab r muted" id="mus" type="button" aria-label="Music">
-  <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>
-  <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+  <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+  <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
 </button>
 <audio id="song" src="song.mp3" loop preload="auto"></audio>
-<div id="petals" aria-hidden="true"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
-<div id="burst" aria-hidden="true"></div>
 <div id="prog" aria-hidden="true"></div>
 
-<!-- GATE -->
+<!-- OPENER -->
 <div id="gate">
-  <div class="door l"><svg viewBox="0 0 200 800" preserveAspectRatio="xMidYMid slice" id="dl"></svg></div>
-  <div class="door r"><svg viewBox="0 0 200 800" preserveAspectRatio="xMidYMid slice" id="dr"></svg></div>
-  <div class="cord"><svg viewBox="0 0 400 16" preserveAspectRatio="none"><defs><pattern id="tw" width="8" height="16" patternUnits="userSpaceOnUse"><rect width="8" height="16" fill="#c9a24e"/><path d="M-2 16L10 0" stroke="#7d5a1d" stroke-width="2.4"/><path d="M-2 14L8 1" stroke="#f6e2a6" stroke-width="1"/></pattern></defs><rect y="2" width="400" height="12" fill="url(#tw)"/></svg></div>
-  <div id="tassel" role="button" tabindex="0" aria-label="Pull the tassel to open the invitation">
-    <svg viewBox="0 0 120 300"><g class="hang">
-      <path d="M60 22c-22-16-40 2-28 16s28 4 28-16c0 20 16 30 28 16S82 6 60 22z" fill="none" stroke="#a8802f" stroke-width="9"/>
-      <path d="M60 22c-22-16-40 2-28 16s28 4 28-16c0 20 16 30 28 16S82 6 60 22z" fill="none" stroke="#f3dc9c" stroke-width="5" stroke-dasharray="3 3"/>
-      <path d="M57 40v56M63 40v56" stroke="#c9a24e" stroke-width="5"/>
-      <ellipse cx="60" cy="112" rx="17" ry="20" fill="#e2c072" stroke="#8d6a26"/>
-      <rect x="44" y="124" width="32" height="10" rx="2" fill="#0d4535"/><path d="M44 129h32" stroke="#8d6a26" stroke-width="1"/>
-      <path d="M44 134C38 190 32 230 30 268h60c-2-38-8-78-14-134z" fill="#d9b264"/>
-      <g stroke="#9b7428" stroke-width="1">
-        <path d="M48 140L38 264M52 140L46 266M56 140L53 266M60 140V266M64 140L67 266M68 140L74 266M72 140L82 264"/></g>
-      <path d="M30 268h60" stroke="#9b7428" stroke-width="2"/></g></svg>
+  <div class="bgdots"></div>
+  <svg class="stk" style="left:8%;top:12%;width:46px;--r:-12deg"><use href="#spark"/></svg>
+  <svg class="stk" style="right:10%;top:16%;width:54px;--r:10deg;animation-delay:-1s"><use href="#flower"/></svg>
+  <svg class="stk" style="left:10%;bottom:6%;width:50px;--r:8deg;animation-delay:-2s"><use href="#star"/></svg>
+  <svg class="stk" style="right:12%;bottom:8%;width:44px;--r:-6deg;animation-delay:-.5s"><use href="#spark"/></svg>
+  <div class="env" aria-hidden="true">
+    <svg class="e" viewBox="0 0 270 200">
+      <rect x="4" y="4" width="262" height="192" rx="18" fill="#fffdfb" stroke="#2b1a4a" stroke-width="3"/>
+      <path d="M8 190L135 100 262 190" fill="#efe7ff" stroke="#2b1a4a" stroke-width="3" stroke-linejoin="round"/>
+      <path class="flap" d="M6 8L135 112 264 8Z" fill="#cbb6ff" stroke="#2b1a4a" stroke-width="3" stroke-linejoin="round"/>
+      <g transform="translate(135 108)"><use href="#heart" x="-28" y="-26" width="56" height="50"/></g>
+      <text x="22" y="182" font-family="Fredoka" font-weight="700" font-size="14" fill="#2b1a4a">to: you ♡</text>
+    </svg>
   </div>
-  <div class="gtxt"><p class="s">You are invited</p><p class="p t-en">PULL THE TASSEL TO OPEN</p><p class="p t-ur">کھولنے کے لیے پھندنا کھینچیں</p></div>
+  <p class="you"><span class="t-en">you're invited!</span><span class="t-ur">آپ مدعو ہیں!</span></p>
+  <p class="sub"><span class="t-en">Haider &amp; Areeba's Shalima</span><span class="t-ur">حیدر اور اریبہ کی شادی و ولیمہ</span></p>
+  <div class="slider" id="slider">
+    <div class="fill" id="sfill"></div>
+    <div class="txt"><span class="t-en">slide to open</span><span class="t-ur">کھولنے کے لیے سلائیڈ کریں</span></div>
+    <div id="knob" role="button" tabindex="0" aria-label="Open the invitation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div>
+  </div>
 </div>
 
 <!-- HERO -->
 <section id="hero">
-  <svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#031712"/><stop offset=".45" stop-color="#08291f"/><stop offset=".66" stop-color="#11402f"/><stop offset=".72" stop-color="#1c533e"/></linearGradient>
-      <radialGradient id="moonG"><stop offset="0" stop-color="#fff6dc" stop-opacity=".9"/><stop offset=".35" stop-color="#f3dc9c" stop-opacity=".35"/><stop offset="1" stop-color="#f3dc9c" stop-opacity="0"/></radialGradient>
-      <linearGradient id="pool" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f3d2f"/><stop offset="1" stop-color="#062419"/></linearGradient>
-      <linearGradient id="mar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#145a45"/><stop offset=".5" stop-color="#0c4031"/><stop offset="1" stop-color="#072a20"/></linearGradient>
-      <linearGradient id="flo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d3b2d"/><stop offset="1" stop-color="#04180f"/></linearGradient>
-      <linearGradient id="marb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4eedf"/><stop offset="1" stop-color="#cfd6c8"/></linearGradient>
-      <radialGradient id="warm"><stop offset="0" stop-color="#ffd98a" stop-opacity=".95"/><stop offset="1" stop-color="#ffb84d" stop-opacity="0"/></radialGradient>
-      <g id="palace">
-        <rect x="-120" y="-8" width="240" height="12" fill="#e2dccb"/>
-        <g fill="url(#marb)"><rect x="-108" y="-110" width="7" height="102"/><rect x="101" y="-110" width="7" height="102"/></g>
-        <g fill="#efe7d4"><path d="M-110.5-110q6-12 12 0z"/><path d="M98.5-110q6-12 12 0z"/></g>
-        <rect x="-62" y="-70" width="124" height="62" fill="url(#marb)"/>
-        <rect x="-90" y="-44" width="28" height="36" fill="url(#marb)"/><rect x="62" y="-44" width="28" height="36" fill="url(#marb)"/>
-        <path d="M-84-44q8-16 16 0zM68-44q8-16 16 0z" fill="#efe7d4"/>
-        <path d="M-22-8v-38q22-28 44 0v38z" fill="#ffcf7a"/><path d="M-22-8v-38q22-28 44 0v38z" fill="url(#warm)" opacity=".8"/>
-        <g fill="#ffd27f"><path d="M-50-14v-20q6-8 12 0v20z"/><path d="M38-14v-20q6-8 12 0v20z"/><path d="M-82-12v-14q4-6 8 0v14z"/><path d="M74-12v-14q4-6 8 0v14z"/></g>
-        <path d="M-40-70C-46-104-20-126 0-140C20-126 46-104 40-70z" fill="url(#marb)"/>
-        <path d="M0-140v-14" stroke="#d4af5a" stroke-width="2"/><circle cy="-156" r="2.5" fill="#d4af5a"/>
-        <path d="M-58-70q8-18 16 0zM42-70q8-18 16 0z" fill="#efe7d4"/>
-      </g>
-      <g id="lantern"><line x1="0" y1="-60" x2="0" y2="18" stroke="#d4af5a" stroke-width=".8"/><circle cy="26" r="16" fill="url(#warm)"/><path d="M-6 16h12l3 5-3 13h-12l-3-13z" fill="#e9b94f" stroke="#8d6a26" stroke-width=".7"/><path d="M-3 21h6v9h-6z" fill="#fff0bf"/><path d="M-4 34h8l-4 5z" fill="#8d6a26"/></g>
-    </defs>
-    <rect width="400" height="800" fill="url(#sky)"/>
-    <g fill="#fff6dc"><circle class="tw" cx="166" cy="227" r="1.4" style="animation-delay:-2.60s"/><circle class="tw" cx="102" cy="424" r="0.7" style="animation-delay:-1.46s"/><circle class="tw" cx="98" cy="409" r="0.9" style="animation-delay:-0.15s"/><circle class="tw" cx="195" cy="364" r="0.7" style="animation-delay:-0.96s"/><circle class="tw" cx="225" cy="367" r="0.7" style="animation-delay:-3.31s"/><circle class="tw" cx="115" cy="264" r="0.7" style="animation-delay:-2.31s"/><circle class="tw" cx="185" cy="175" r="0.9" style="animation-delay:-0.19s"/><circle class="tw" cx="303" cy="218" r="1.1" style="animation-delay:-1.68s"/><circle class="tw" cx="222" cy="210" r="1.1" style="animation-delay:-2.24s"/><circle class="tw" cx="258" cy="242" r="0.7" style="animation-delay:-2.33s"/><circle class="tw" cx="247" cy="246" r="1.1" style="animation-delay:-0.39s"/><circle class="tw" cx="266" cy="182" r="0.7" style="animation-delay:-2.48s"/><circle class="tw" cx="211" cy="422" r="1.4" style="animation-delay:-3.11s"/><circle class="tw" cx="203" cy="449" r="1.4" style="animation-delay:-1.45s"/><circle class="tw" cx="147" cy="242" r="0.9" style="animation-delay:-0.33s"/><circle class="tw" cx="160" cy="418" r="1.4" style="animation-delay:-3.50s"/><circle class="tw" cx="270" cy="379" r="1.1" style="animation-delay:-2.44s"/><circle class="tw" cx="102" cy="210" r="1.4" style="animation-delay:-0.66s"/><circle class="tw" cx="171" cy="227" r="1.4" style="animation-delay:-1.69s"/><circle class="tw" cx="255" cy="189" r="1.1" style="animation-delay:-1.36s"/><circle class="tw" cx="173" cy="454" r="1.4" style="animation-delay:-2.32s"/><circle class="tw" cx="200" cy="185" r="0.7" style="animation-delay:-3.78s"/><circle class="tw" cx="205" cy="183" r="0.7" style="animation-delay:-2.92s"/><circle class="tw" cx="163" cy="445" r="1.4" style="animation-delay:-1.14s"/><circle class="tw" cx="182" cy="327" r="0.7" style="animation-delay:-3.76s"/><circle class="tw" cx="174" cy="236" r="0.7" style="animation-delay:-1.97s"/><circle class="tw" cx="139" cy="297" r="0.9" style="animation-delay:-2.95s"/><circle class="tw" cx="185" cy="350" r="1.4" style="animation-delay:-0.32s"/><circle class="tw" cx="198" cy="355" r="1.1" style="animation-delay:-3.53s"/><circle class="tw" cx="293" cy="370" r="1.1" style="animation-delay:-2.83s"/><circle class="tw" cx="175" cy="344" r="0.9" style="animation-delay:-0.60s"/><circle class="tw" cx="129" cy="227" r="0.9" style="animation-delay:-2.63s"/><circle class="tw" cx="87" cy="398" r="0.9" style="animation-delay:-1.05s"/><circle class="tw" cx="85" cy="224" r="1.4" style="animation-delay:-2.14s"/><circle class="tw" cx="240" cy="439" r="1.1" style="animation-delay:-3.81s"/><circle class="tw" cx="260" cy="413" r="0.7" style="animation-delay:-1.83s"/><circle class="tw" cx="306" cy="436" r="1.4" style="animation-delay:-1.59s"/><circle class="tw" cx="184" cy="203" r="1.4" style="animation-delay:-2.54s"/><circle class="tw" cx="99" cy="247" r="0.7" style="animation-delay:-3.94s"/><circle class="tw" cx="196" cy="233" r="0.7" style="animation-delay:-1.36s"/><circle class="tw" cx="97" cy="202" r="0.7" style="animation-delay:-2.27s"/><circle class="tw" cx="221" cy="201" r="1.1" style="animation-delay:-2.45s"/><circle class="tw" cx="102" cy="256" r="1.4" style="animation-delay:-0.59s"/><circle class="tw" cx="148" cy="327" r="1.1" style="animation-delay:-1.90s"/><circle class="tw" cx="113" cy="399" r="1.4" style="animation-delay:-1.92s"/><circle class="tw" cx="163" cy="193" r="0.9" style="animation-delay:-0.41s"/></g>
-    <circle class="sunglow" cx="286" cy="402" r="52" fill="url(#moonG)"/>
-    <circle cx="286" cy="402" r="14" fill="#fff4d6"/>
-    <path class="shoot" d="M110 190l-36 18" stroke="#fff6dc" stroke-width="1.4" stroke-linecap="round"/>
-    <g class="clouds" fill="#cfe3d8" opacity=".10"><ellipse cx="120" cy="330" rx="70" ry="8"/><ellipse cx="300" cy="380" rx="60" ry="7"/></g>
-    <g transform="translate(0 -70)">
-      <g fill="#05201a"><path d="M0 604q12-34 28-8q12-30 28 0q14-26 32 2q10-22 26 0V616H0z"/><path d="M286 604q12-30 28-6q12-28 28 0q12-24 30 0q12-20 28 2V616H286z"/></g>
-      <ellipse cx="200" cy="560" rx="90" ry="40" fill="url(#warm)" opacity=".35"/>
-      <use href="#palace" transform="translate(200 606)"/>
-      <rect y="614" width="400" height="80" fill="url(#pool)"/>
-      <use href="#palace" transform="translate(200 622) scale(1 -1)" opacity=".22"/>
-      <path class="ripple" d="M150 640h100M130 660h140M110 680h180" stroke="#f3dc9c" stroke-width="1.2" opacity=".45"/>
-      <g class="diyas"><circle cx="140" cy="652" r="9" fill="url(#warm)"/><ellipse cx="140" cy="652" rx="4" ry="1.6" fill="#ffd27f"/><circle cx="262" cy="668" r="9" fill="url(#warm)"/><ellipse cx="262" cy="668" rx="4" ry="1.6" fill="#ffd27f"/><circle cx="205" cy="684" r="9" fill="url(#warm)"/><ellipse cx="205" cy="684" rx="4" ry="1.6" fill="#ffd27f"/></g>
-      <path d="M0 694h400v180H0z" fill="url(#flo)"/>
-      <path d="M200 694L20 870M200 694L380 870M200 694v176M0 730h400M0 780h400M0 840h400" stroke="#d4af5a" stroke-width=".6" opacity=".35"/>
-    </g>
-    <use href="#lantern" class="lan" x="104" y="432"/><use href="#lantern" class="lan" x="296" y="440" style="animation-delay:-1.6s"/>
-    <path fill="url(#mar)" fill-rule="evenodd" d="M0 0H400V800H0Z M78 800V320C78 248 150 212 200 132C250 212 322 248 322 320V800Z"/>
-    <path fill="none" stroke="#d4af5a" stroke-width="2.2" d="M78 800V320C78 248 150 212 200 132C250 212 322 248 322 320V800"/>
-    <path fill="none" stroke="#d4af5a" stroke-width="1" stroke-dasharray="3 3" d="M66 800V318C66 240 142 200 200 116C258 200 334 240 334 318V800"/>
-    <path fill="none" stroke="#d4af5a" stroke-width="1" opacity=".8" d="M14 800V70H386V800"/>
-    <path fill="none" stroke="#d4af5a" stroke-width=".6" opacity=".5" d="M28 800V84H372V800"/>
-    <g id="col"><path d="M47 800V110" stroke="#4fa07e" stroke-width="1.2" fill="none" opacity=".7"/>
-      <g><use href="#pd" x="47" y="140"/><use href="#pd" x="47" y="210"/><use href="#pd" x="47" y="280"/><use href="#pd" x="47" y="350"/><use href="#pd" x="47" y="420"/><use href="#pd" x="47" y="490"/><use href="#pd" x="47" y="560"/><use href="#pd" x="47" y="630"/><use href="#pd" x="47" y="700"/><use href="#pd" x="47" y="770"/></g></g>
-    <use href="#col" transform="translate(400 0) scale(-1 1)"/>
-    <g transform="translate(200 46)"><use href="#pd" transform="scale(1.2)"/><use href="#pd" x="-90"/><use href="#pd" x="90"/></g>
-  </svg>
-  <div class="hc">
-    <p class="bism rv" dir="rtl">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
-    <h1 class="names rv"><span class="t-en">Haider<i>&amp;</i>Areeba</span><span class="t-ur" dir="rtl">حیدر<i>و</i>اریبہ</span></h1>
-    <div class="pill rv"><span class="t-en">SAT · 09 JAN 2027</span><span class="t-ur" dir="rtl">ہفتہ، ۹ جنوری ۲۰۲۷</span></div>
-    <p class="place"><span class="t-en">GULBERG GREENS, ISLAMABAD</span><span class="t-ur" dir="rtl">گلبرگ گرینز، اسلام آباد</span></p>
-    <div class="togo" id="togo"></div>
-    <p class="scroll"><span class="t-en">SCROLL</span><span class="t-ur">نیچے دیکھیں</span></p>
-    <button class="reclose" id="reclose" type="button"><span class="t-en">Close again</span><span class="t-ur">دوبارہ بند کریں</span></button>
+  <svg class="stk ent d3" style="left:6%;top:120px;width:48px;--r:-14deg"><use href="#spark"/></svg>
+  <svg class="stk ent d4" style="right:5%;top:96px;width:50px;--r:12deg;animation-delay:-1.2s"><use href="#flower"/></svg>
+  <svg class="stk ent d5" style="left:6%;top:78%;width:50px;--r:10deg;animation-delay:-2s"><use href="#cheart"/></svg>
+  <svg class="stk ent d4" style="right:6%;top:74%;width:48px;--r:-8deg;animation-delay:-.6s"><use href="#star"/></svg>
+  <svg class="stk ent d5" style="right:16%;top:30%;width:34px;--r:4deg;animation-delay:-1.6s"><use href="#spark"/></svg>
+  <svg class="stk ent d5" style="left:14%;top:35%;width:40px;--r:-10deg;animation-delay:-2.4s"><use href="#ring"/></svg>
+  <p class="bism ent d1" dir="rtl">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+  <span class="kick ent d1"><span class="t-en">✦ shalima era ✦</span><span class="t-ur">✦ شادی و ولیمہ ✦</span></span>
+  <h1 class="names ent d2"><span class="t-en"><span class="chrome">Haider</span><svg class="hrt"><use href="#heart"/></svg><span class="chrome">Areeba</span></span><span class="t-ur" dir="rtl"><span class="chrome">حیدر</span><svg class="hrt"><use href="#heart"/></svg><span class="chrome">اریبہ</span></span></h1>
+  <div class="info">
+    <span class="pill p1 ent d3"><span class="t-en">Sat 09.01.27</span><span class="t-ur">ہفتہ ۹ جنوری</span></span>
+    <span class="pill p2 ent d4"><span class="t-en">7 pm</span><span class="t-ur">شام ۷ بجے</span></span>
+    <span class="pill p3 ent d5"><span class="t-en">Gulberg Greens</span><span class="t-ur">گلبرگ گرینز</span></span>
   </div>
+  <div class="togo ent d5"><i></i><span id="togo"></span></div>
+  <div class="scrolly"><span class="t-en">scroll for the deets</span><span class="t-ur">تفصیل کے لیے نیچے</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div>
+  <button class="reclose" id="reclose" type="button"><span class="t-en">close again</span><span class="t-ur">دوبارہ بند کریں</span></button>
 </section>
 
-<!-- SAVE THE DATE -->
+<div class="ticker" aria-hidden="true"><div class="track" id="t1"></div></div>
+
+<!-- DATE -->
 <section id="date"><div class="wrap">
-  <p class="lab rv"><span class="t-en">SAVE THE DATE</span><span class="t-ur">تاریخ یاد رکھیں</span></p>
-  <p class="h2s rv"><span class="t-en">The big day</span><span class="t-ur">خوشی کا دن</span></p>
-  <div class="dome rv">
-    <svg viewBox="0 0 300 366" preserveAspectRatio="none" aria-hidden="true"><defs><radialGradient id="dg" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#16614a"/><stop offset="1" stop-color="#062a20"/></radialGradient></defs>
-      <path d="M150 0C170 40 240 70 268 120C286 152 290 180 290 210V366H10V210C10 180 14 152 32 120C60 70 130 40 150 0Z" fill="url(#dg)"/><path class="domeline" pathLength="1" d="M150 6C170 44 236 74 262 122C279 153 283 180 283 210V360H17V210C17 180 21 153 38 122C64 74 130 44 150 6Z" fill="none" stroke="#c9a24e" stroke-width="1.6"/></svg>
-    <p class="dow"><span class="t-en">SATURDAY</span><span class="t-ur">ہفتہ</span></p>
-    <p class="big" id="bigd">09</p>
-    <p class="mon"><span class="t-en">JANUARY 2027</span><span class="t-ur">جنوری ۲۰۲۷</span></p>
-    <p class="ev"><span class="t-en">Shalima · 7:00 pm</span><span class="t-ur">شادی و ولیمہ · شام ۷ بجے</span></p>
+  <h2 class="rv"><span class="t-en">save the <em>date</em></span><span class="t-ur">تاریخ یاد رکھیں</span></h2>
+  <p class="lead rv"><span class="t-en">mark it, screenshot it, set 3 alarms</span><span class="t-ur">یاد رکھیں، اسکرین شاٹ لیں، الارم لگائیں</span></p>
+  <div class="win rv">
+    <div class="bar"><i></i><i></i><i></i><b>shalima.exe</b></div>
+    <div class="wbody">
+      <div class="dd"><span class="n" id="bigd">09</span><span class="m"><span class="t-en">January<small>Saturday · 2027</small></span><span class="t-ur">جنوری<small>ہفتہ · ۲۰۲۷</small></span></span></div>
+      <div class="times">
+        <div><b><span class="t-en">7:00 pm</span><span class="t-ur">۷ بجے</span></b><span><span class="t-en">arrival</span><span class="t-ur">آمد</span></span></div>
+        <div><b><span class="t-en">8:30 pm</span><span class="t-ur">ساڑھے ۸</span></b><span><span class="t-en">dinner</span><span class="t-ur">عشائیہ</span></span></div>
+      </div>
+      <span class="ev"><span class="t-en">Shalima ✦</span><span class="t-ur">شادی و ولیمہ ✦</span></span>
+    </div>
   </div>
-  <a class="btn rv cal" target="_blank" rel="noopener"><span class="t-en">Save the date</span><span class="t-ur">کیلنڈر میں محفوظ کریں</span></a>
+  <p style="margin:28px 0 0" class="rv"><a class="btn alt cal" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="t-en">add to calendar</span><span class="t-ur">کیلنڈر میں شامل کریں</span></a></p>
 </div></section>
 
 <!-- COUNTDOWN -->
 <section id="count"><div class="wrap">
-  <p class="lab rv"><span class="t-en">COUNTING THE MOMENTS</span><span class="t-ur">لمحے گنتے ہوئے</span></p>
-  <div class="flips rv" id="flips"></div>
+  <h2 class="rv"><span class="t-en">the <em>countdown</em></span><span class="t-ur">الٹی گنتی</span></h2>
+  <p class="lead rv"><span class="t-en">not that we're counting or anything</span><span class="t-ur">ہم گن تو نہیں رہے، بس یونہی</span></p>
+  <div class="cd" id="cd"></div>
 </div></section>
+
+<div class="ticker b" aria-hidden="true"><div class="track" id="t2"></div></div>
 
 <!-- DUAS -->
-<section id="duas"><div class="wrap card rv">
-  <p class="lab"><span class="t-en">LEAVE A BLESSING</span><span class="t-ur">دعا دیجیے</span></p>
-  <h2><span class="t-en">Send your duas</span><span class="t-ur">اپنی دعائیں بھیجیں</span></h2>
-  <div class="chips" id="chips"></div>
-  <label for="dua" class="t-en" style="position:absolute;left:-9999px">Your dua</label>
-  <textarea id="dua" placeholder="Write your dua for Haider & Areeba..."></textarea>
-  <button class="love" id="love" type="button"><b id="lc">0</b> <b>♥</b> <span class="t-en">tap to send love</span><span class="t-ur">محبت بھیجنے کے لیے چھوئیں</span></button>
-  <a class="btn w" id="sendDua" target="_blank" rel="noopener"><span class="t-en">Send my duas on WhatsApp</span><span class="t-ur">واٹس ایپ پر دعا بھیجیں</span></a>
-  <p class="note"><span class="t-en">Your wishes go straight to the families</span><span class="t-ur">آپ کی دعائیں سیدھی گھر والوں تک پہنچیں گی</span></p>
+<section id="duas"><div class="wrap">
+  <h2 class="rv"><span class="t-en">send your <em>duas</em></span><span class="t-ur">اپنی دعائیں بھیجیں</span></h2>
+  <p class="lead rv"><span class="t-en">tap one or type your own</span><span class="t-ur">ایک چنیں یا اپنی لکھیں</span></p>
+  <div class="chat rv">
+    <div class="chead"><span class="av">H♡A</span><div><b>Haider &amp; Areeba</b><small><span class="t-en">online · waiting for your duas</span><span class="t-ur">آن لائن · آپ کی دعاؤں کے منتظر</span></small></div></div>
+    <div class="msgs" id="chips"></div>
+    <div class="type"><label for="dua" style="position:absolute;left:-9999px">Your dua</label><textarea id="dua" rows="1" placeholder="type your dua..."></textarea></div>
+  </div>
+  <button class="love" id="love" type="button"><span id="lc">0</span> ♡ <span class="t-en">tap to send love</span><span class="t-ur">محبت بھیجیں</span></button>
+  <a class="btn w" id="sendDua" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 13.8c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.4-.7a11.6 11.6 0 0 1-4.5-4c-.3-.5-1-1.6-1-3s.7-2 1-2.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6a8.5 8.5 0 0 0 1.6 2 7.6 7.6 0 0 0 2.3 1.4c.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3s.1.6-.1 1.2z"/></svg><span class="t-en">send on WhatsApp</span><span class="t-ur">واٹس ایپ پر بھیجیں</span></a>
 </div></section>
-
 
 <!-- VENUE -->
 <section id="venue"><div class="wrap">
-  <p class="lab rv"><span class="t-en">WHERE TO FIND US</span><span class="t-ur">ہمیں کہاں پائیں</span></p>
-  <h2 class="rv"><span class="t-en">The venue</span><span class="t-ur">مقام</span></h2>
-  <div class="tabs rv"><span class="tab"><span class="t-en">SHALIMA</span><span class="t-ur">شادی و ولیمہ</span></span></div>
-  <div class="card rv">
-    <svg class="pin" viewBox="0 0 50 64" aria-hidden="true"><defs><linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#e9c873"/><stop offset="1" stop-color="#a77a2c"/></linearGradient></defs><path d="M25 62C25 62 3 36 3 22a22 22 0 0 1 44 0c0 14-22 40-22 40z" fill="url(#pg)" stroke="#7d5a1d"/><circle cx="25" cy="22" r="8" fill="#fff"/></svg>
-    <p class="dow"><span class="t-en">SATURDAY · 09 JAN</span><span class="t-ur">ہفتہ، ۹ جنوری</span></p>
-    <p class="vh"><span class="t-en">Avior Marquee, Gulberg Greens</span><span class="t-ur">ایویئر مارکی، گلبرگ گرینز</span></p>
-    <p class="vt"><span class="t-en">Shalima · 7:00 pm<br>Dinner · 8:30 pm</span><span class="t-ur">شادی و ولیمہ · شام ۷ بجے<br>عشائیہ · رات ساڑھے ۸ بجے</span></p>
+  <h2 class="rv"><span class="t-en">pull <em>up</em> here</span><span class="t-ur">یہاں تشریف لائیں</span></h2>
+  <p class="lead rv"><span class="t-en">Saturday 9 January · 7 pm</span><span class="t-ur">ہفتہ ۹ جنوری · شام ۷ بجے</span></p>
+  <div class="venue rv" style="margin-top:44px">
+    <svg class="pin" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 60S10 36 10 23a22 22 0 0 1 44 0c0 13-22 37-22 37z" fill="#ffc6e5" stroke="#2b1a4a" stroke-width="3"/><circle cx="32" cy="23" r="8" fill="#fff1a8" stroke="#2b1a4a" stroke-width="3"/></svg>
+    <p class="vh"><span class="t-en">Avior Marquee</span><span class="t-ur">ایویئر مارکی</span></p>
+    <p class="vt"><span class="t-en">Gulberg Greens, Islamabad · dinner at 8:30 pm</span><span class="t-ur">گلبرگ گرینز، اسلام آباد · عشائیہ ساڑھے ۸ بجے</span></p>
     <div class="vb">
-      <a class="btn" href="https://share.google/E3YiqVfig67yujN7W" target="_blank" rel="noopener"><span class="t-en">Get directions</span><span class="t-ur">راستہ دیکھیں</span></a>
-      <a class="btn o cal" target="_blank" rel="noopener"><span class="t-en">+ Calendar</span><span class="t-ur">+ کیلنڈر</span></a>
+      <a class="btn" href="https://share.google/E3YiqVfig67yujN7W" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span class="t-en">get directions</span><span class="t-ur">راستہ دیکھیں</span></a>
+      <a class="btn alt cal" target="_blank" rel="noopener"><span class="t-en">+ calendar</span><span class="t-ur">+ کیلنڈر</span></a>
     </div>
   </div>
 </div></section>
 
-<div class="end"><p><span class="t-en">With love and duas</span><span class="t-ur">محبتوں اور دعاؤں کے ساتھ</span></p><p class="sig">Haider &amp; Areeba</p></div>
+<div class="end"><p><span class="t-en">see you there, bestie ✦</span><span class="t-ur">وہاں ملتے ہیں ✦</span></p><p class="sig chrome" style="font-size:44px">Haider ♡ Areeba</p></div>
 
 <script>
 {
-  const WA_NUMBER=''; // e.g. '923001234567' — leave empty to let guests pick a chat
-  const $=id=>document.getElementById(id);
-  const body=document.body, gate=$('gate'), song=$('song'), mus=$('mus');
+  const WA_NUMBER=''; // e.g. '923001234567' — empty lets guests pick a chat
+  const $=id=>document.getElementById(id), body=document.body;
+  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const song=$('song'), mus=$('mus'), gate=$('gate');
 
-  // doors: embossed vines inside a gold arch
-  const door=(flip)=>{
-    let s='<rect width="200" height="800" fill="#0d4535"/>';
-    s+='<path d="M22 800V300C22 220 70 190 100 120C130 190 178 220 178 300V800" fill="#0a3a2d" stroke="#d4af5a" stroke-width="2.2"/>';
-    s+='<path d="M30 800V302C30 228 74 198 100 136C126 198 170 228 170 302V800" fill="none" stroke="#c9a24e" stroke-width=".8" stroke-dasharray="2 2"/>';
-    for(const [x,y,sc] of [[50,230,.9],[50,420,1],[50,620,1],[50,30,.8]]) s+=`<use href="#emb" transform="translate(${x} ${y}) scale(${sc})"/>`;
-    for(let y=0;y<800;y+=100) s+=`<use href="#gvine" transform="translate(2 ${y})"/>`;
-    s+='<use href="#bud" transform="translate(100 112) scale(1.1)"/><use href="#bud" transform="translate(150 60) scale(.9)"/><use href="#bud" transform="translate(40 470) scale(.7)"/>';
-    return flip?`<g transform="translate(200 0) scale(-1 1)">${s}</g>`:s;
-  };
-  $('dl').innerHTML=door(false); $('dr').innerHTML=door(true);
-
-  // music
-  const play=()=>{try{const p=song.play();if(p)p.then(()=>mus.classList.remove('muted')).catch(()=>mus.classList.add('muted'))}catch(e){}};
+  // ---------- music ----------
   let userMuted=false;
+  const play=()=>{try{const p=song.play();if(p)p.then(()=>mus.classList.remove('muted')).catch(()=>mus.classList.add('muted'))}catch(e){}};
   mus.addEventListener('click',e=>{e.stopPropagation();if(song.paused){userMuted=false;play()}else{userMuted=true;song.pause();mus.classList.add('muted')}});
-  play(); // works where the browser allows autoplay
+  play();
   const first=()=>{if(song.paused&&!userMuted)play()};
   ['pointerup','touchend','click','keydown'].forEach(t=>document.addEventListener(t,first,{capture:true,passive:true}));
   const fs=()=>{try{const d=document.documentElement,r=d.requestFullscreen||d.webkitRequestFullscreen;if(r&&!document.fullscreenElement){const p=r.call(d,{navigationUI:'hide'});if(p&&p.catch)p.catch(()=>{})}}catch(e){}};
 
-  // open / close
+  // ---------- fx canvas ----------
+  const cv=$('fx'), cx=cv.getContext('2d'); let W=0,H=0;const DPR=Math.min(2,devicePixelRatio||1);
+  const size=()=>{W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0)};size();addEventListener('resize',size);
+  const parts=[], cols=['#ffc6e5','#cbb6ff','#bff2d8','#fff1a8','#c9ecff','#a98bff','#ff7fbd'];
+  const shapes=['star','heart','dot','rect'];
+  const add=(x,y,o)=>parts.push(Object.assign({x,y,vx:0,vy:0,g:.2,life:100,max:100,r:5,c:cols[Math.random()*cols.length|0],s:shapes[Math.random()*4|0],rot:Math.random()*6,vr:(Math.random()-.5)*.3},o));
+  const burst=(x,y,n=40,p=8)=>{if(RM)return;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=Math.random()*p+2;add(x,y,{vx:Math.cos(a)*v,vy:Math.sin(a)*v-3,life:80+Math.random()*50,r:4+Math.random()*5})}};
+  const rain=()=>{if(RM)return;for(let i=0;i<120;i++)add(Math.random()*W,-20-Math.random()*H*.6,{vx:(Math.random()-.5)*2,vy:2+Math.random()*3,g:.04,life:220+Math.random()*80,r:4+Math.random()*5})};
+  const drawStar=(r)=>{cx.beginPath();for(let i=0;i<10;i++){const rr=i%2?r*.45:r,a=i*Math.PI/5-Math.PI/2;cx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}cx.closePath()};
+  const drawHeart=(r)=>{cx.beginPath();cx.moveTo(0,r*.8);cx.bezierCurveTo(-r*1.4,-r*.1,-r*.7,-r*1.2,0,-r*.4);cx.bezierCurveTo(r*.7,-r*1.2,r*1.4,-r*.1,0,r*.8);cx.closePath()};
+  const loop=()=>{cx.clearRect(0,0,W,H);
+    for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.vx*=.985;p.vy=p.vy*.985+p.g;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;p.life--;
+      if(p.life<=0||p.y>H+40){parts.splice(i,1);continue}
+      cx.save();cx.globalAlpha=Math.min(1,p.life/p.max*2);cx.translate(p.x,p.y);cx.rotate(p.rot);cx.fillStyle=p.c;cx.strokeStyle='#2b1a4a';cx.lineWidth=1.4;
+      if(p.s==='star'){drawStar(p.r);cx.fill();cx.stroke()}else if(p.s==='heart'){drawHeart(p.r);cx.fill();cx.stroke()}else if(p.s==='dot'){cx.beginPath();cx.arc(0,0,p.r*.6,0,7);cx.fill()}else{cx.fillRect(-p.r,-p.r*.4,p.r*2,p.r*.8)}
+      cx.restore()}
+    requestAnimationFrame(loop)};
+  if(!RM)requestAnimationFrame(loop);
+
+  // ---------- opener: slide to open ----------
   let opened=false;
-  const open=(snd=true)=>{if(opened)return;opened=true;if(snd){play();fs()}gate.classList.add('open');body.classList.remove('locked');
-    setTimeout(()=>gate.classList.add('gone'),2400);setTimeout(()=>document.querySelectorAll('#hero .rv').forEach(e=>e.classList.add('on')),600)};
-  $('reclose').addEventListener('click',()=>{opened=false;window.scrollTo(0,0);gate.classList.remove('gone');body.classList.add('locked');requestAnimationFrame(()=>requestAnimationFrame(()=>gate.classList.remove('open')));tas.style.transform=''});
+  const open=(snd=true)=>{if(opened)return;opened=true;if(snd){play();fs()}
+    gate.classList.add('open');body.classList.remove('locked');burst(W/2,H/2,90,11);setTimeout(rain,250);
+    setTimeout(()=>$('hero').classList.add('in'),350);setTimeout(()=>gate.classList.add('gone'),1000)};
+  const knob=$('knob'), sl=$('slider'), sf=$('sfill'); let x0=null, maxX=0, moved=false;
+  const setK=d=>{knob.style.left=(5+d)+'px';sf.style.width=(d+56)+'px'};
+  knob.addEventListener('pointerdown',e=>{x0=e.clientX;moved=false;maxX=sl.clientWidth-62;knob.style.transition='none';sf.style.transition='none';try{knob.setPointerCapture(e.pointerId)}catch(_){}});
+  knob.addEventListener('pointermove',e=>{if(x0==null)return;const d=Math.max(0,Math.min(maxX,e.clientX-x0));if(d>4)moved=true;setK(d);if(d>=maxX*.8){x0=null;setK(maxX);open(false)}});
+  const up=()=>{if(!userMuted)play();fs();knob.style.transition='';sf.style.transition='';if(x0==null)return;const wasMove=moved;x0=null;if(!wasMove){setK(sl.clientWidth-62);open()}else if(!opened){setK(0)}};
+  knob.addEventListener('pointerup',up);knob.addEventListener('pointercancel',()=>{x0=null;setK(0)});
+  knob.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+  $('reclose').addEventListener('click',()=>{opened=false;scrollTo(0,0);setK(0);$('hero').classList.remove('in');gate.classList.remove('gone');body.classList.add('locked');requestAnimationFrame(()=>requestAnimationFrame(()=>gate.classList.remove('open')))});
 
-  // tassel pull
-  const tas=$('tassel'); let y0=null;
-  tas.addEventListener('pointerdown',e=>{y0=e.clientY;try{tas.setPointerCapture(e.pointerId)}catch(_){} });
-  tas.addEventListener('pointermove',e=>{if(y0==null)return;const d=Math.max(0,Math.min(120,e.clientY-y0));tas.style.transform=`translateY(${d}px)`;if(d>70){y0=null;open(false)}});
-  const up=()=>{if(!userMuted)play();fs();if(y0==null)return;y0=null;tas.style.transform='';open()};
-  tas.addEventListener('pointerup',up);tas.addEventListener('pointercancel',()=>{y0=null;tas.style.transform=''});
-  tas.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+  // stickers spin on tap
+  document.querySelectorAll('.stk').forEach(s=>s.addEventListener('click',e=>{s.classList.remove('spin');void s.offsetWidth;s.classList.add('spin');burst(e.clientX,e.clientY,14,5);setTimeout(()=>s.classList.remove('spin'),750)}));
 
-  // language
+  // ---------- language ----------
   const lang=$('lang');
-  lang.addEventListener('click',()=>{const ur=body.classList.toggle('ur');document.documentElement.lang=ur?'ur':'en';lang.textContent=ur?'EN':'اردو';$('dua').placeholder=ur?'حیدر اور اریبہ کے لیے دعا لکھیں...':'Write your dua for Haider & Areeba...';renderChips();tick()});
+  lang.addEventListener('click',()=>{const ur=body.classList.toggle('ur');document.documentElement.lang=ur?'ur':'en';lang.textContent=ur?'EN':'اردو';$('dua').placeholder=ur?'اپنی دعا لکھیں...':'type your dua...';renderChips();tick();ft()});
 
-  // countdown
+  // ---------- tickers ----------
+  const tk='SHALIMA ✦ HAIDER ♡ AREEBA ✦ 09.01.27 ✦ AVIOR MARQUEE ✦ GULBERG GREENS ✦ ';
+  $('t1').innerHTML=`<span>${tk.repeat(4)}</span><span>${tk.repeat(4)}</span>`;
+  const tk2='SAVE THE DATE ✦ DINNER 8:30 PM ✦ BE THERE OR BE SQUARE ✦ ';
+  $('t2').innerHTML=`<span>${tk2.repeat(4)}</span><span>${tk2.repeat(4)}</span>`;
+
+  // ---------- countdown ----------
   const target=Date.UTC(2027,0,9,14,0,0);
   const urd=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
-  const tick=()=>{const ur=body.classList.contains('ur');const ms=target-Date.now();let t;
-    if(ms<=0)t=ur?'آج کا دن':'TODAY';
-    else{const d=Math.floor(ms/864e5);t=d>=1?(ur?`${urd(d)} دن باقی`:`${d} DAY${d>1?'S':''} TO GO`):(ur?'آج رات':'TONIGHT')}
+  const tick=()=>{const ur=body.classList.contains('ur'),ms=target-Date.now();let t;
+    if(ms<=0)t=ur?'آج کا دن!':"it's today!!";else{const d=Math.floor(ms/864e5);t=d>=1?(ur?`${urd(d)} دن باقی`:`${d} day${d>1?'s':''} to go`):(ur?'آج رات':'tonight!!')}
     $('togo').textContent=t};
   tick();setInterval(tick,60000);
+  const labs=[['days','دن'],['hrs','گھنٹے'],['mins','منٹ'],['secs','سیکنڈ']], cdEl=$('cd');
+  cdEl.innerHTML=labs.map(l=>`<div class="rv"><strong>00</strong><small><span class="t-en">${l[0]}</span><span class="t-ur">${l[1]}</span></small></div>`).join('');
+  const nums=[...cdEl.querySelectorAll('strong')];
+  const ft=()=>{let s=Math.max(0,Math.floor((target-Date.now())/1000));const v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];
+    v.forEach((n,i)=>{const t=String(n).padStart(2,'0');if(nums[i].textContent!==t){nums[i].textContent=t;nums[i].classList.remove('pop');void nums[i].offsetWidth;nums[i].classList.add('pop')}})};
+  ft();setInterval(ft,1000);
 
-  // calendar
+  // ---------- calendar ----------
   const q=new URLSearchParams({action:'TEMPLATE',text:'Shalima — Haider & Areeba',dates:'20270109T140000Z/20270109T180000Z',details:'Arrival 7:00 pm · Dinner 8:30 pm\nDirections: https://share.google/E3YiqVfig67yujN7W',location:'Avior Marquee, Gulberg Greens, Islamabad'});
   document.querySelectorAll('.cal').forEach(a=>a.href='https://calendar.google.com/calendar/render?'+q.toString());
 
-  // whatsapp
+  // ---------- duas chat ----------
   const wa=t=>`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(t)}`;
-  const duas={en:['Mubarak! May Allah bless you both','Wishing you a lifetime of love','See you at the celebrations'],ur:['مبارک ہو! اللہ آپ دونوں کو خوش رکھے','زندگی بھر کی محبت کی دعا','تقریب میں ملاقات ہوگی']};
+  const duas={en:['Mubarak! May Allah bless you both 🤍','Wishing you a lifetime of love ✨','See you at the Shalima!!'],ur:['مبارک ہو! اللہ آپ دونوں کو خوش رکھے 🤍','زندگی بھر کی محبت کی دعا ✨','شادی پر ملاقات ہوگی!']};
   const dua=$('dua');
-  const updDua=()=>{$('sendDua').href=wa((dua.value.trim()||'Mubarak ho! 🤍')+'\n— for Haider & Areeba')};
-  const renderChips=()=>{const ur=body.classList.contains('ur');$('chips').innerHTML='';
-    duas[ur?'ur':'en'].forEach(t=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=t;b.addEventListener('click',()=>{dua.value=t;updDua()});$('chips').appendChild(b)})};
-  renderChips();dua.addEventListener('input',updDua);updDua();
+  const upd=()=>{const t=dua.value.trim();$('sendDua').href=wa((t||'Mubarak ho! 🤍')+'\n— for Haider & Areeba')};
+  const renderChips=()=>{const ur=body.classList.contains('ur');const c=$('chips');c.innerHTML='';
+    duas[ur?'ur':'en'].forEach(t=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=t;
+      b.addEventListener('click',e=>{c.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');dua.value=t;upd();burst(e.clientX,e.clientY,14,5)});c.appendChild(b)})};
+  renderChips();dua.addEventListener('input',()=>{dua.style.height='auto';dua.style.height=Math.min(160,dua.scrollHeight)+'px';upd()});upd();
+  $('sendDua').addEventListener('click',e=>burst(e.clientX||W/2,e.clientY||H*.7,60,9));
 
   let love=0;try{love=+localStorage.getItem('ha-love')||0}catch(e){}
   $('lc').textContent=love;
-  $('love').addEventListener('click',()=>{love++;$('lc').textContent=love;try{localStorage.setItem('ha-love',love)}catch(e){}burst()});
+  const lb=$('love');
+  lb.addEventListener('click',e=>{love++;$('lc').textContent=love;try{localStorage.setItem('ha-love',love)}catch(_){}
+    lb.classList.remove('pop');void lb.offsetWidth;lb.classList.add('pop');const x=e.clientX||W/2,y=e.clientY||H/2;burst(x,y,20,6);
+    if(RM)return;['♡','♥','✦','♡','♥'].forEach((ch,i)=>{const h=document.createElement('span');h.className='heart';h.textContent=ch;h.style.color=cols[i%cols.length];h.style.left=(x-10)+'px';h.style.top=(y-16)+'px';h.style.setProperty('--hx',((Math.random()-.5)*130|0)+'px');h.style.setProperty('--hr',((Math.random()-.5)*70|0)+'deg');h.style.animationDelay=(i*.07)+'s';body.appendChild(h);setTimeout(()=>h.remove(),1900)})});
 
-
-  // petals
-  const P=$('petals'), cols=['#f3dc9c','#d4af5a','#fff6dc','#e9cf86','#ffffff'];
-  const mk=(x,dur,delay)=>{const s=document.createElement('span');s.className='pt';const w=8+Math.random()*12;
-    s.style.cssText=`left:${x}%;width:${w}px;height:${w*.6}px;background:${cols[Math.random()*cols.length|0]};animation-duration:${dur}s;animation-delay:${delay}s;--dx:${(Math.random()*120-60)|0}px`;P.appendChild(s);return s};
-  for(let i=0;i<24;i++)mk(Math.random()*100,9+Math.random()*9,-Math.random()*18);
-  const burst=()=>{for(let i=0;i<8;i++){const s=mk(35+Math.random()*30,3+Math.random()*2,0);setTimeout(()=>s.remove(),5200)}};
-
-  // reveal on scroll
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
-  document.querySelectorAll('section:not(#hero) .rv').forEach(e=>io.observe(e));
-}
-</script>
-<script>
-{
-  const $=id=>document.getElementById(id), body=document.body;
-  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // ---------- canvas fx: gold dust + sparkle bursts ----------
-  const cv=$('fx'), cx=cv.getContext('2d'); let W=0,H=0,DPR=Math.min(2,devicePixelRatio||1);
-  const size=()=>{W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0)};
-  size(); addEventListener('resize',size);
-  const parts=[]; let dust=false;
-  const golds=['#fff4cf','#f4dc9e','#e9cf86','#c9a24e','#ffffff'];
-  const add=(x,y,o={})=>parts.push({x,y,vx:o.vx||0,vy:o.vy||0,g:o.g||0,life:o.life||1,max:o.life||1,r:o.r||2,c:o.c||golds[Math.random()*golds.length|0],star:o.star,tw:Math.random()*6,conf:o.conf,rot:Math.random()*6,vr:(Math.random()-.5)*.3});
-  const burst=(x,y,n=40,pow=6)=>{if(RM)return;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=Math.random()*pow+1;add(x,y,{vx:Math.cos(a)*v,vy:Math.sin(a)*v-1.5,g:.12,life:60+Math.random()*40,r:1.5+Math.random()*2.5,star:Math.random()<.4})}};
-  const confetti=(x,y)=>{if(RM)return;const cc=['#c9a24e','#f4dc9e','#6e1c2c','#fff4cf','#e8a79b'];for(let i=0;i<90;i++){const a=-Math.PI/2+(Math.random()-.5)*1.6,v=6+Math.random()*9;add(x,y,{vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:.22,life:110+Math.random()*60,r:3+Math.random()*3,conf:true,c:cc[Math.random()*cc.length|0]})}};
-  const star=(x,y,r)=>{cx.beginPath();for(let i=0;i<8;i++){const rr=i%2?r*.35:r,a=i*Math.PI/4;cx.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}cx.closePath();cx.fill()};
-  let last=0;
-  const loop=t=>{
-    cx.clearRect(0,0,W,H);
-    if(dust&&parts.length<160&&t-last>140){last=t;add(Math.random()*W,H+10,{vx:(Math.random()-.5)*.3,vy:-.3-Math.random()*.5,life:420+Math.random()*300,r:.8+Math.random()*1.8})}
-    for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.vx*=p.conf?.985:.99;p.vy=p.vy*(p.conf?.985:.99)+p.g;p.x+=p.vx;p.y+=p.vy;p.life--;p.tw+=.08;p.rot+=p.vr;
-      if(p.life<=0||p.y>H+40||p.y<-60){parts.splice(i,1);continue}
-      const a=Math.min(1,p.life/p.max*1.6)*(p.g?1:.5+.5*Math.sin(p.tw));cx.globalAlpha=a;cx.fillStyle=p.c;
-      if(p.conf){cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot);cx.fillRect(-p.r,-p.r*.4,p.r*2,p.r*.8);cx.restore()}
-      else if(p.star){cx.shadowColor='#fff2c4';cx.shadowBlur=8;star(p.x,p.y,p.r*2.2);cx.shadowBlur=0}
-      else{cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}}
-    cx.globalAlpha=1;requestAnimationFrame(loop)};
-  if(!RM)requestAnimationFrame(loop);
-
-  // ---------- gate opening: light burst + sparkles ----------
-  const gate=$('gate'), bu=$('burst');
-  new MutationObserver(()=>{if(gate.classList.contains('open')&&!gate.dataset.fx){gate.dataset.fx=1;bu.classList.remove('go');void bu.offsetWidth;bu.classList.add('go');
-      burst(W/2,H*.5,90,9);setTimeout(()=>burst(W/2,H*.35,50,7),350);setTimeout(()=>{dust=true},900)}
-    if(!gate.classList.contains('open')){delete gate.dataset.fx;dust=false}}).observe(gate,{attributes:true,attributeFilter:['class']});
-
-  // ---------- scroll progress ----------
+  // ---------- scroll progress + reveal + date count ----------
   const pr=$('prog');
   addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;pr.style.transform=`scaleX(${h>0?scrollY/h:0})`},{passive:true});
-
-  // ---------- date count-up & dome draw ----------
-  const big=$('bigd'), dome=document.querySelector('.dome');
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
-    if(e.target===dome){dome.classList.add('on');let n=0;const iv=setInterval(()=>{n++;big.textContent=String(n).padStart(2,'0');if(n>=9)clearInterval(iv)},90);const r=dome.getBoundingClientRect();setTimeout(()=>burst(r.left+r.width/2,r.top+r.height*.55,30,5),900)}}),{threshold:.4});
-  io.observe(dome);
-
-  // ---------- flip countdown ----------
-  const target=Date.UTC(2027,0,9,14,0,0), fl=$('flips');
-  const labs=[['Days','دن'],['Hours','گھنٹے'],['Mins','منٹ'],['Secs','سیکنڈ']];
-  fl.innerHTML=labs.map(l=>`<div class="fu"><div class="fc"><b>00</b></div><small><span class="t-en">${l[0]}</span><span class="t-ur">${l[1]}</span></small></div>`).join('');
-  const cells=[...fl.querySelectorAll('.fc')];
-  const ft=()=>{let s=Math.max(0,Math.floor((target-Date.now())/1000));const v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];
-    v.forEach((n,i)=>{const t=String(n).padStart(2,'0'),b=cells[i].firstChild;if(b.textContent!==t){b.textContent=t;cells[i].classList.remove('flip');void cells[i].offsetWidth;cells[i].classList.add('flip')}})};
-  ft();setInterval(ft,1000);
-
-  // ---------- love: floating hearts + sparkles ----------
-  const love=$('love');
-  love.addEventListener('click',e=>{const x=e.clientX||innerWidth/2,y=e.clientY||innerHeight/2;love.classList.remove('pop');void love.offsetWidth;love.classList.add('pop');burst(x,y,24,5);
-    if(RM)return;for(let i=0;i<5;i++){const h=document.createElement('span');h.className='heart';h.textContent='♥';h.style.left=(x-10)+'px';h.style.top=(y-14)+'px';h.style.setProperty('--hx',((Math.random()-.5)*120|0)+'px');h.style.setProperty('--hr',((Math.random()-.5)*60|0)+'deg');h.style.animationDelay=(i*.08)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),2000)}});
-  document.querySelectorAll('.chip').forEach(()=>{});
-  $('chips').addEventListener('click',e=>{if(e.target.classList.contains('chip')){const r=e.target.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,16,4)}});
-
-  // ---------- RSVP: confetti, counter bump ----------
-  $('sendDua').addEventListener('click',e=>burst(e.clientX||innerWidth/2,e.clientY||innerHeight*.7,50,7));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('on');io.unobserve(e.target);
+    if(e.target.classList.contains('win')){let n=0;const big=$('bigd');const iv=setInterval(()=>{n++;big.textContent=String(n).padStart(2,'0');if(n>=9){clearInterval(iv);const r=big.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,30,7)}},80)}}),{threshold:.2});
+  document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 }
 </script>
 </body>
