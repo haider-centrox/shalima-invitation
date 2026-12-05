@@ -88,7 +88,7 @@ body.ur .mid b,body.ur .ab,body.ur .chip,body.ur .duain{font-family:"Noto Nastal
 
 /* sharp HTML boards in 3D */
 .css3d{position:absolute!important;inset:0;pointer-events:none;z-index:2}
-.b3{opacity:0;transition:opacity .45s ease;font-family:"Cormorant Garamond",Georgia,serif;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+.b3{opacity:0;transition:opacity .45s ease;font-family:"Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
 .b3.on{opacity:1}
 .b3 .bd{box-sizing:border-box;height:100%;background:#fffaf2;border:10px solid #b8903f;outline:3px solid #b8903f;outline-offset:-26px;padding:60px 46px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#4a1220;gap:6px}
 .b3 .bd.dk{background:#2a1020;border-color:#e2b65a;outline-color:#e2b65a}
@@ -101,7 +101,7 @@ body.ur .mid b,body.ur .ab,body.ur .chip,body.ur .duain{font-family:"Noto Nastal
 .b3 .nm{font:700 82px/1.1 "Cormorant Garamond",serif;color:#4a1220;letter-spacing:.03em}
 .b3 .dk .nm{color:#fff}
 .b3 .amp{font:110px/1 "Great Vibes",cursive;color:#94701f;margin:-6px 0}
-.b3 .dd{font:700 250px/.9 "Cormorant Garamond",serif;color:#4a1220;margin:6px 0 10px}
+.b3 .dd{font:700 230px/1 "Cormorant Garamond",serif;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;color:#4a1220;margin:4px 0 22px}
 .b3 hr{width:62%;border:0;border-top:3px solid #b8903f;margin:20px auto}
 .b3 .dk hr{border-color:#e2b65a}
 .b3 .tm{display:grid;grid-template-columns:1fr 1fr;gap:20px;width:100%}
@@ -125,6 +125,7 @@ body.ur .mid b,body.ur .ab,body.ur .chip,body.ur .duain{font-family:"Noto Nastal
 body.ur .t-en{display:none}body:not(.ur) .t-ur{display:none}
 .t-ur{font-family:"Noto Nastaliq Urdu",serif}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.b3 b,.b3 .nm,.b3 .dd,.b3 .tm b,.b3 .cdp *,.b3 *{font-variant-numeric:lining-nums!important;font-feature-settings:"lnum" 1!important}
 </style>
 </head><body>
 <button class="fab l" id="lang" type="button" aria-label="Urdu">اردو</button>
@@ -200,6 +201,6 @@ body.ur .t-en{display:none}body:not(.ur) .t-ur{display:none}
 </script>
 <script src="three.min.js?v=128" defer></script>
 <script src="css3d.js?v=128" defer></script>
-<script src="engine.js?v=20261206k" defer></script>
+<script src="engine.js?v=20261206l" defer></script>
 </body>
 </html>
