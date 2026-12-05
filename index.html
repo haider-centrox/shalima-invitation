@@ -10,8 +10,8 @@
 <meta property="og:url" content="https://shalima-invitation-h-a.netlify.app/">
 <meta property="og:title" content="Haider weds Areeba 🤍">
 <meta property="og:description" content="You are invited to our Shalima · Saturday, 9 January 2027 · Avior Marquee, Gulberg Greens">
-<meta property="og:image" content="https://shalima-invitation-h-a.netlify.app/thumb-v5.jpg">
-<meta property="og:image:secure_url" content="https://shalima-invitation-h-a.netlify.app/thumb-v5.jpg">
+<meta property="og:image" content="https://shalima-invitation-h-a.netlify.app/thumb-v6.jpg">
+<meta property="og:image:secure_url" content="https://shalima-invitation-h-a.netlify.app/thumb-v6.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -30,203 +30,115 @@
 @font-face{font-family:"Noto Nastaliq Urdu";font-weight:500;src:url(fonts/nq500.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Noto Nastaliq Urdu";font-weight:700;src:url(fonts/nq700.woff2) format("woff2");font-display:swap}
 /* VOICE: graceful walima-style reception (Shalima), cinematic and warm.
-   IDEA: Haider & Areeba arrive in their red roadster at the lit-up marquee; the card below reads like a fine printed invitation.
-   PICTURE: full-screen three.js arrival; then cream paper sections with gold rules and maroon script.
-   COLOUR and TYPE: sunset violet-orange / cream #fbf5ea / maroon #7a1b2c / gold #b8903f; Great Vibes names, Cormorant text, Jost labels.
-   LAYOUT: hero 100svh (tap to begin, Sunset/Night), then invitation, date, countdown, venue, duas, footer. */
-:root{--cream:#fbf5ea;--paper:#fffcf6;--maroon:#7a1b2c;--gold:#b8903f;--gold2:#f3d08a;--ink:#3a2a26;--mute:#7a6a62;--line:#e3cfa4}
+   IDEA: the whole invitation lives in one 3D evening at the marquee — guests glide between easels and boards.
+   PICTURE: three.js arrival; welcome and date easels by the steps, live countdown plaque, floating venue board with a gold pin, duas board by the fountain, closing message in the sky.
+   COLOUR and TYPE: dusk blue-violet, cream paper, maroon, gold; Great Vibes, Cormorant, Jost; Nastaliq for Urdu.
+   LAYOUT: full-screen canvas; opening seal; bottom navigation (prev · dots · next) with one row of actions per stop. */
+:root{--gold2:#f3d08a;--ink:#fff6ea}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;background:var(--cream);color:var(--ink)}
-body{font:17px/1.6 "Jost",system-ui,sans-serif;overflow-x:clip}
-body.locked{overflow:hidden;height:100svh}
-button,a,textarea{font:inherit}
-#hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:linear-gradient(#26305e,#c8667a 55%,#f4955a 70%,#3a2a2a);padding:0}
-#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+html,body{margin:0;height:100%;background:#0d0f24;color:var(--ink);overflow:hidden;font:16px/1.5 "Jost",system-ui,sans-serif;overscroll-behavior:none}
+button,a,input{font:inherit}
+#hero{position:fixed;inset:0;background:linear-gradient(#070a1e,#1a2150 45%,#7a4a6e 80%,#1e1622)}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 .no3d #c{display:none}
-.fab{position:fixed;top:calc(12px + env(safe-area-inset-top));z-index:20;height:44px;min-width:44px;border-radius:999px;border:1px solid rgba(243,208,138,.75);background:rgba(20,10,20,.35);backdrop-filter:blur(6px);color:var(--gold2);display:grid;place-items:center;cursor:pointer;padding:0 12px}
+.fab{position:fixed;top:calc(12px + env(safe-area-inset-top));z-index:20;height:44px;min-width:44px;border-radius:999px;border:1px solid rgba(243,208,138,.75);background:rgba(10,8,24,.4);backdrop-filter:blur(6px);color:var(--gold2);display:grid;place-items:center;cursor:pointer;padding:0 12px}
 .fab.l{left:12px;font:500 15px "Noto Nastaliq Urdu",serif}.fab.r{right:12px}
 .fab svg{width:20px;height:20px}#mus.off .wv{display:none}
-body.locked .fab.l{display:none}
-.seg{position:absolute;top:calc(64px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:6;display:flex;background:rgba(0,0,0,.3);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:3px}
-.seg button{min-height:38px;border:0;border-radius:999px;background:transparent;color:#fff;font:500 13px "Jost";padding:0 16px;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--gold2);color:#2a1a10}
-.no3d .seg{display:none}
-#gate{position:fixed;inset:0;z-index:15;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(70% 50% at 50% 45%,rgba(80,40,60,.78),rgba(18,10,20,.97));transition:opacity 1.1s;cursor:pointer;padding:24px;color:#fff6ea}
+body:not(.opened) .fab.l{display:none}
+#gate{position:fixed;inset:0;z-index:15;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(70% 50% at 50% 45%,rgba(70,40,80,.8),rgba(8,8,22,.97));transition:opacity 1.1s;cursor:pointer;padding:24px}
 #gate.off{opacity:0;pointer-events:none}
 .seal{width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d24a5e,#9e0b18 60%,#4e0b18);display:grid;place-items:center;font:36px "Great Vibes";color:#f6dca7;box-shadow:0 0 0 6px rgba(243,208,138,.18),0 0 40px rgba(243,208,138,.4);animation:beat 2.2s ease-in-out infinite}
 @keyframes beat{50%{transform:scale(1.06)}}
 .g0{font:500 11px "Jost";letter-spacing:.34em;color:var(--gold2);margin:22px 0 0}
-.g1{font:clamp(48px,14vw,62px)/1 "Great Vibes";color:var(--gold2);margin:10px 0 6px}
-.g2{font:italic 500 20px "Cormorant Garamond";margin:0;opacity:.9}
-.g3{font:500 12px "Jost";letter-spacing:.32em;margin:26px 0 0;opacity:.85;min-height:20px}
+.g1{font:clamp(48px,14vw,62px)/1 "Great Vibes";color:var(--gold2);margin:10px 0 0}
+.g3{font:500 12px "Jost";letter-spacing:.32em;margin:30px 0 0;opacity:.85;min-height:20px}
 body:not(.ready) .g3{opacity:.35}
 #load{font:500 11px "Jost";letter-spacing:.2em;opacity:.6;margin-top:10px}
-.hcard{position:absolute;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));z-index:5;width:min(420px,calc(100% - 24px));transform:translate(-50%,160%);transition:transform 1s cubic-bezier(.2,.9,.3,1);background:rgba(30,16,26,.5);backdrop-filter:blur(10px);border:1px solid var(--gold2);border-radius:22px;padding:12px 16px;text-align:center;color:#fff6ea}
-.hcard.on{transform:translate(-50%,0)}
-.hcard .n{font:40px/1 "Great Vibes";color:var(--gold2);margin:0}
-.hcard .d{font:500 12px "Jost";letter-spacing:.22em;color:var(--gold2);margin:6px 0 0}
-.hcard .row{display:flex;gap:8px;justify-content:center;margin-top:10px}
-.hb{min-height:44px;border-radius:999px;border:1px solid var(--gold2);background:rgba(0,0,0,.2);color:var(--gold2);font:500 14px "Jost";padding:0 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
-.hb.p{background:var(--gold2);color:#2a1a10;border:0}
-.hb svg{width:16px;height:16px}
-section{position:relative;padding:72px 22px;text-align:center}
-.wrap{max-width:520px;margin:0 auto}
-.lab{font:500 13px/1.4 "Jost";letter-spacing:.3em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;justify-content:center;gap:12px;margin:0;white-space:nowrap}
-.lab::before,.lab::after{content:"";width:clamp(18px,8vw,44px);height:1px;background:var(--gold);flex:none}
-h2{font:500 clamp(38px,10.5vw,50px)/1.05 "Cormorant Garamond",serif;color:var(--maroon);margin:10px 0 0}
-.paper{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:40px 24px;box-shadow:0 20px 40px rgba(110,80,40,.08);position:relative}
-.paper::before{content:"";position:absolute;inset:8px;border:1px solid var(--line);border-radius:22px;pointer-events:none}
-#invite{padding-top:64px;background:radial-gradient(60% 30% at 50% 0,#f3e3c0,transparent),var(--cream)}
-.bism{font:700 24px/1.7 "Amiri",serif;color:var(--gold);margin:0}
-.p1{font:italic 500 20px/1.5 "Cormorant Garamond";color:var(--mute);margin:16px auto 0;max-width:30ch}
-.names{font:clamp(44px,12.5vw,64px)/1.05 "Great Vibes",cursive;color:var(--maroon);margin:18px 0 0}
-.names i{display:block;font-style:normal;font-size:.5em;color:var(--gold);line-height:1.3}
-.ev{font:500 15px "Jost";letter-spacing:.3em;color:var(--gold);margin:16px 0 0}
-.orn{width:160px;height:16px;margin:16px auto 0;display:block}
-.date{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin:28px 0 8px}
-.date>span{font:500 14px "Jost";letter-spacing:.24em;color:var(--ink);padding:10px 0;border-block:1px solid var(--line)}
-.date b{font:500 72px/1 "Cormorant Garamond";color:var(--maroon)}
-.yr{font:500 14px "Jost";letter-spacing:.34em;color:var(--mute);margin:0}
-.times{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:26px 0 0}
-.times div{border:1px solid var(--line);border-radius:18px;padding:14px 8px;background:var(--paper)}
-.times b{display:block;font:500 28px "Cormorant Garamond";color:var(--maroon)}
-.times small{font:500 12px "Jost";letter-spacing:.24em;color:var(--mute);text-transform:uppercase}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 30px;border-radius:999px;background:var(--maroon);color:#fff6ea;text-decoration:none;font:500 14px "Jost";letter-spacing:.18em;text-transform:uppercase;border:0;cursor:pointer;margin-top:26px}
-.btn.o{background:transparent;color:var(--maroon);border:1.5px solid var(--maroon)}
-.btn.w{width:100%}
-.btn svg{width:18px;height:18px}
-.btn:focus-visible,.hb:focus-visible,.fab:focus-visible,.chip:focus-visible,.seg button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-#count{background:linear-gradient(180deg,#3a1a2a,#5a2236);color:#fff6ea}
-#count .lab{color:var(--gold2)}#count .lab::before,#count .lab::after{background:var(--gold2)}
-#count h2{color:#fff6ea}
-.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:30px}
-.cd div{border:1px solid rgba(243,208,138,.45);border-radius:16px;padding:16px 0 10px;background:rgba(255,255,255,.04)}
-.cd strong{display:block;font:500 clamp(32px,9vw,44px)/1 "Cormorant Garamond";color:var(--gold2)}
-.cd small{font:500 11px "Jost";letter-spacing:.22em;text-transform:uppercase;opacity:.8}
-.vh{font:500 30px/1.15 "Cormorant Garamond";color:var(--ink);margin:12px 0 4px}
-.vt{font:italic 500 20px "Cormorant Garamond";color:var(--mute);margin:0}
-.vb{display:flex;flex-direction:column;gap:0;margin-top:6px}.vb .btn{margin-top:14px}
-.chips{display:flex;flex-direction:column;align-items:center;gap:10px;margin:26px 0 18px}
-.chip{background:transparent;border:1px solid var(--gold);border-radius:999px;padding:11px 20px;min-height:46px;font:400 16px "Jost";color:var(--ink);cursor:pointer}
-.chip.sel{background:#f6ebd2}
-textarea{width:100%;min-height:120px;border:1px solid var(--gold);border-radius:22px;padding:16px 18px;font:400 16px "Jost";color:var(--ink);background:#fff;resize:vertical}
-textarea:focus{outline:2px solid var(--gold);outline-offset:2px}
-.note{color:var(--mute);font-size:15px;margin:14px 0 0}
-footer{padding:50px 22px 80px;text-align:center;background:var(--cream)}
-footer p{font:italic 500 21px "Cormorant Garamond";color:var(--mute);margin:0}
-footer .sig{font:50px/1.1 "Great Vibes";color:var(--maroon);margin-top:6px}
-.rv{opacity:0;transform:translateY(22px);transition:opacity .9s,transform .9s}.rv.on{opacity:1;transform:none}
+/* bottom dock */
+#dock{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));z-index:10;width:min(440px,calc(100% - 20px));transform:translate(-50%,180%);transition:transform .9s cubic-bezier(.2,.9,.3,1);display:flex;flex-direction:column;gap:10px;align-items:stretch}
+#dock.on{transform:translate(-50%,0)}
+.acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;min-height:0}
+.acts:empty{display:none}
+.ab{min-height:46px;border-radius:999px;border:1px solid var(--gold2);background:rgba(16,10,24,.55);backdrop-filter:blur(8px);color:var(--gold2);font:500 14px "Jost";padding:0 18px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.ab.p{background:var(--gold2);color:#2a1a10;border:0}
+.ab svg{width:16px;height:16px}
+.chipsrow{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.chipsrow::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:42px;border-radius:999px;border:1px solid rgba(243,208,138,.6);background:rgba(16,10,24,.55);backdrop-filter:blur(8px);color:#fff6ea;font:400 14px "Jost";padding:0 14px;cursor:pointer}
+.chip.sel{background:rgba(243,208,138,.25)}
+.duain{flex:1;min-height:46px;border-radius:999px;border:1px solid rgba(243,208,138,.6);background:rgba(16,10,24,.6);color:#fff;padding:0 16px;font:400 15px "Jost"}
+.duain::placeholder{color:#cbb8a8}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(16,10,24,.55);backdrop-filter:blur(10px);border:1px solid rgba(243,208,138,.45);border-radius:999px;padding:5px}
+.nb{width:44px;height:44px;border-radius:50%;border:0;background:rgba(243,208,138,.15);color:var(--gold2);font-size:22px;cursor:pointer;display:grid;place-items:center}
+.nb:disabled{opacity:.3}
+.mid{flex:1;text-align:center}
+.mid b{display:block;font:500 13px "Jost";letter-spacing:.22em;color:var(--gold2);text-transform:uppercase}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:4px}
+.dots i{width:6px;height:6px;border-radius:50%;background:rgba(243,208,138,.35)}.dots i.on{background:var(--gold2);width:16px;border-radius:3px}
+#hint{position:fixed;left:0;right:0;top:calc(66px + env(safe-area-inset-top));text-align:center;z-index:9;font:500 11px "Jost";letter-spacing:.24em;color:#fff;opacity:0;transition:opacity .8s;text-shadow:0 1px 6px rgba(0,0,0,.6);pointer-events:none}
+#hint.on{opacity:.85}
+.ab:focus-visible,.nb:focus-visible,.chip:focus-visible,.fab:focus-visible{outline:2px solid #fff;outline-offset:3px}
+body.ur .mid b,body.ur .ab,body.ur .chip,body.ur .duain{font-family:"Noto Nastaliq Urdu",serif;letter-spacing:0}
+/* 2D fallback card if 3D is unavailable */
+#flat{display:none}
+.no3d #flat{display:flex;position:fixed;inset:0;z-index:5;align-items:center;justify-content:center;padding:24px;text-align:center}
+.no3d #flat div{background:#fffaf0;color:#3a2a26;border:1px solid #e3cfa4;border-radius:24px;padding:28px 22px;max-width:420px}
+.no3d #flat h1{font:52px/1 "Great Vibes";color:#7a1b2c;margin:6px 0}
 body.ur .t-en{display:none}body:not(.ur) .t-ur{display:none}
-.t-ur{font-family:"Noto Nastaliq Urdu",serif;letter-spacing:0!important;text-transform:none}
-body.ur .lab{letter-spacing:0;font:500 15px/2 "Noto Nastaliq Urdu",serif}
-body.ur h2{font:700 clamp(26px,8vw,34px)/2 "Noto Nastaliq Urdu",serif}
-body.ur .names{font:700 clamp(36px,11vw,50px)/2 "Noto Nastaliq Urdu",serif}
-body.ur .p1,body.ur .vt,body.ur .note,body.ur footer p,body.ur .chip,body.ur textarea{font-family:"Noto Nastaliq Urdu",serif;font-size:16px;line-height:2.1}
-body.ur .btn,body.ur .ev,body.ur .date>span,body.ur .yr,body.ur .times small,body.ur .cd small{letter-spacing:0}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+.t-ur{font-family:"Noto Nastaliq Urdu",serif}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-</head>
-<body class="locked">
+</head><body>
 <button class="fab l" id="lang" type="button" aria-label="Urdu">اردو</button>
 <button class="fab r" id="mus" type="button" aria-label="Music on or off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="wv" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>
 <audio id="song" src="song.mp3" loop preload="auto"></audio>
-
 <div id="gate" role="button" tabindex="0" aria-label="Tap to open the invitation">
   <div class="seal">H&amp;A</div>
   <p class="g0"><span class="t-en">THE SHALIMA OF</span><span class="t-ur">شادی و ولیمہ</span></p>
   <p class="g1">Haider &amp; Areeba</p>
-  <p class="g2"><span class="t-en">at Avior Marquee</span><span class="t-ur">ایویئر مارکی میں</span></p>
   <p class="g3"><span class="t-en">TAP TO BEGIN</span><span class="t-ur">شروع کرنے کے لیے چھوئیں</span></p>
   <p id="load">PREPARING THE EVENING…</p>
 </div>
-
-<section id="hero" aria-label="Haider and Areeba arrive at Avior Marquee">
-  <canvas id="c"></canvas>
-  <div class="seg" role="group" aria-label="Time of day"><button type="button" data-mode="sunset" aria-pressed="true">Sunset</button><button type="button" data-mode="night" aria-pressed="false">Night</button></div>
-  <div class="hcard" id="hcard">
-    <p class="n">Haider &amp; Areeba</p>
-    <p class="d">SHALIMA · SAT 09 · 01 · 2027 · 7 PM</p>
-    <div class="row"><button class="hb p" id="more" type="button"><span class="t-en">See the invitation</span><span class="t-ur">دعوت نامہ دیکھیں</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><button class="hb" id="replay" type="button"><span class="t-en">Replay</span><span class="t-ur">دوبارہ</span></button></div>
-  </div>
-</section>
-
-<section id="invite"><div class="wrap paper rv">
-  <p class="bism" dir="rtl">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
-  <p class="p1"><span class="t-en">Together with their families, request the pleasure of your company at the Shalima of</span><span class="t-ur">اپنے اہلِ خانہ کے ہمراہ آپ کو شادی و ولیمہ کی تقریب میں مدعو کرتے ہیں</span></p>
-  <p class="names"><span class="t-en">Haider Ali<i>&amp;</i>Areeba Usman</span><span class="t-ur" dir="rtl">حیدر علی<i>و</i>اریبہ عثمان</span></p>
-  <svg class="orn" viewBox="0 0 160 16" aria-hidden="true"><path d="M0 8h62M98 8h62" stroke="#b8903f"/><path d="M80 1l7 7-7 7-7-7z" fill="none" stroke="#b8903f"/><circle cx="80" cy="8" r="2" fill="#b8903f"/></svg>
-  <p class="ev"><span class="t-en">SHALIMA</span><span class="t-ur">شادی و ولیمہ</span></p>
-</div></section>
-
-<section id="date"><div class="wrap">
-  <p class="lab rv"><span class="t-en">SAVE THE DATE</span><span class="t-ur">تاریخ یاد رکھیں</span></p>
-  <h2 class="rv"><span class="t-en">The evening</span><span class="t-ur">خوشی کی شام</span></h2>
-  <div class="date rv"><span><span class="t-en">SATURDAY</span><span class="t-ur">ہفتہ</span></span><b>09</b><span><span class="t-en">JANUARY</span><span class="t-ur">جنوری</span></span></div>
-  <p class="yr rv">2027</p>
-  <div class="times rv"><div><b><span class="t-en">7:00 pm</span><span class="t-ur">۷ بجے</span></b><small><span class="t-en">Arrival</span><span class="t-ur">آمد</span></small></div><div><b><span class="t-en">8:30 pm</span><span class="t-ur">ساڑھے ۸</span></b><small><span class="t-en">Dinner</span><span class="t-ur">عشائیہ</span></small></div></div>
-  <a class="btn rv cal" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="t-en">Add to calendar</span><span class="t-ur">کیلنڈر میں شامل کریں</span></a>
-</div></section>
-
-<section id="count"><div class="wrap">
-  <p class="lab rv"><span class="t-en">COUNTING DOWN</span><span class="t-ur">الٹی گنتی</span></p>
-  <h2 class="rv"><span class="t-en">Until the Shalima</span><span class="t-ur">شادی و ولیمہ تک</span></h2>
-  <div class="cd rv" id="cd"></div>
-</div></section>
-
-<section id="venue"><div class="wrap">
-  <p class="lab rv"><span class="t-en">THE VENUE</span><span class="t-ur">مقام</span></p>
-  <h2 class="rv"><span class="t-en">Where to find us</span><span class="t-ur">ہمیں کہاں پائیں</span></h2>
-  <div class="paper rv" style="margin-top:28px">
-    <svg viewBox="0 0 50 64" width="44" height="56" aria-hidden="true"><defs><linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#e9c873"/><stop offset="1" stop-color="#a77a2c"/></linearGradient></defs><path d="M25 62C25 62 3 36 3 22a22 22 0 0 1 44 0c0 14-22 40-22 40z" fill="url(#pg)" stroke="#7d5a1d"/><circle cx="25" cy="22" r="8" fill="#fff"/></svg>
-    <p class="vh"><span class="t-en">Avior Marquee</span><span class="t-ur">ایویئر مارکی</span></p>
-    <p class="vt"><span class="t-en">Gulberg Greens, Islamabad</span><span class="t-ur">گلبرگ گرینز، اسلام آباد</span></p>
-    <div class="vb"><a class="btn" href="https://share.google/E3YiqVfig67yujN7W" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span class="t-en">Get directions</span><span class="t-ur">راستہ دیکھیں</span></a><a class="btn o cal" target="_blank" rel="noopener"><span class="t-en">+ Calendar</span><span class="t-ur">+ کیلنڈر</span></a></div>
-  </div>
-</div></section>
-
-<section id="duas"><div class="wrap paper rv">
-  <p class="lab"><span class="t-en">LEAVE A BLESSING</span><span class="t-ur">دعا دیجیے</span></p>
-  <h2><span class="t-en">Send your duas</span><span class="t-ur">اپنی دعائیں بھیجیں</span></h2>
-  <div class="chips" id="chips"></div>
-  <label for="dua" style="position:absolute;left:-9999px">Your dua</label>
-  <textarea id="dua" placeholder="Write your dua for Haider & Areeba..."></textarea>
-  <a class="btn w" id="sendDua" target="_blank" rel="noopener"><span class="t-en">Send on WhatsApp</span><span class="t-ur">واٹس ایپ پر بھیجیں</span></a>
-  <p class="note"><span class="t-en">Your wishes go straight to the families</span><span class="t-ur">آپ کی دعائیں سیدھی گھر والوں تک پہنچیں گی</span></p>
-</div></section>
-
-<footer><p><span class="t-en">With love and duas</span><span class="t-ur">محبتوں اور دعاؤں کے ساتھ</span></p><p class="sig">Haider &amp; Areeba</p></footer>
-
+<section id="hero" aria-label="Haider and Areeba's Shalima invitation"><canvas id="c"></canvas></section>
+<div id="hint"><span class="t-en">SWIPE UP FOR THE INVITATION</span><span class="t-ur">دعوت نامے کے لیے اوپر سوائپ کریں</span></div>
+<div id="dock">
+  <div class="acts" id="acts"></div>
+  <div class="nav"><button class="nb" id="prev" type="button" aria-label="Previous">‹</button><div class="mid"><b id="title">Welcome</b><div class="dots" id="dots"></div></div><button class="nb" id="next" type="button" aria-label="Next">›</button></div>
+</div>
+<div id="flat"><div><p>بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p><p>Together with their families, request the pleasure of your company at the Shalima of</p><h1>Haider Ali &amp; Areeba Usman</h1><p><b>Saturday 9 January 2027</b><br>Arrival 7:00 pm · Dinner 8:30 pm<br>Avior Marquee, Gulberg Greens, Islamabad</p><p><a href="https://share.google/E3YiqVfig67yujN7W" target="_blank" rel="noopener">Get directions</a></p></div></div>
 <script>
 {
   const WA_NUMBER=''; // e.g. '923001234567' — empty lets guests choose the chat
-  const $=id=>document.getElementById(id), body=document.body, song=$('song'), mus=$('mus'), gate=$('gate');
-  let userMuted=false;
+  const $=id=>document.getElementById(id),body=document.body,song=$('song'),mus=$('mus'),gate=$('gate');
+  let userMuted=false,lang='en';
   const play=()=>{try{const p=song.play();if(p)p.then(()=>mus.classList.remove('off')).catch(()=>mus.classList.add('off'))}catch(e){}};
   mus.addEventListener('click',e=>{e.stopPropagation();if(song.paused){userMuted=false;play()}else{userMuted=true;song.pause();mus.classList.add('off')}});
   ['pointerup','touchend','click','keydown'].forEach(t=>document.addEventListener(t,()=>{if(song.paused&&!userMuted&&body.classList.contains('opened'))play()},{capture:true,passive:true}));
-  const open=()=>{if(body.classList.contains('opened'))return;body.classList.add('opened');play();gate.classList.add('off');body.classList.remove('locked');
-    if(body.classList.contains('no3d'))$('hcard').classList.add('on');else if(window.__3d)window.__3d.begin()};
+  const open=()=>{if(body.classList.contains('opened'))return;body.classList.add('opened');play();gate.classList.add('off');if(window.__3d&&!body.classList.contains('no3d'))window.__3d.begin()};
   gate.addEventListener('click',open);gate.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
-  addEventListener('arrived',()=>$('hcard').classList.add('on'));
-  $('replay').addEventListener('click',()=>{if(body.classList.contains('no3d'))return;$('hcard').classList.remove('on');window.__3d&&window.__3d.replay()});
-  $('more').addEventListener('click',()=>$('invite').scrollIntoView({behavior:'smooth'}));
-  document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));window.__3d&&window.__3d.setMode(b.dataset.mode)}));
-  const lang=$('lang');
-  lang.addEventListener('click',()=>{const ur=body.classList.toggle('ur');document.documentElement.lang=ur?'ur':'en';lang.textContent=ur?'EN':'اردو';$('dua').placeholder=ur?'حیدر اور اریبہ کے لیے دعا لکھیں...':'Write your dua for Haider & Areeba...';renderChips()});
-  const q=new URLSearchParams({action:'TEMPLATE',text:'Shalima — Haider & Areeba',dates:'20270109T140000Z/20270109T180000Z',details:'Arrival 7:00 pm · Dinner 8:30 pm\nDirections: https://share.google/E3YiqVfig67yujN7W',location:'Avior Marquee, Gulberg Greens, Islamabad'});
-  document.querySelectorAll('.cal').forEach(a=>a.href='https://calendar.google.com/calendar/render?'+q.toString());
-  const target=Date.UTC(2027,0,9,14,0,0),labs=[['Days','دن'],['Hours','گھنٹے'],['Mins','منٹ'],['Secs','سیکنڈ']];
-  $('cd').innerHTML=labs.map(l=>`<div><strong>00</strong><small><span class="t-en">${l[0]}</span><span class="t-ur">${l[1]}</span></small></div>`).join('');
-  const nums=[...$('cd').querySelectorAll('strong')];
-  const ft=()=>{let s=Math.max(0,Math.floor((target-Date.now())/1000));[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60].forEach((n,i)=>nums[i].textContent=String(n).padStart(2,'0'))};
-  ft();setInterval(ft,1000);
+  // stations UI
+  const T={en:{arrival:'Welcome',welcome:'The invitation',date:'Save the date',venue:'The venue',duas:'Send your duas',closing:'With love',cal:'Add to calendar',dir:'Get directions',send:'Send on WhatsApp',replay:'Replay arrival',type:'Write your own dua…',d:['Mubarak! May Allah bless you both','A lifetime of love and barakah','See you at the Shalima']},
+           ur:{arrival:'خوش آمدید',welcome:'دعوت نامہ',date:'تاریخ',venue:'مقام',duas:'دعائیں',closing:'محبت کے ساتھ',cal:'کیلنڈر میں شامل کریں',dir:'راستہ دیکھیں',send:'واٹس ایپ پر بھیجیں',replay:'دوبارہ دیکھیں',type:'اپنی دعا لکھیں…',d:['مبارک ہو! اللہ آپ دونوں کو خوش رکھے','زندگی بھر کی محبت اور برکت کی دعا','شادی و ولیمہ پر ملاقات ہوگی']}};
+  const calURL='https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:'Shalima — Haider & Areeba',dates:'20270109T140000Z/20270109T180000Z',details:'Arrival 7:00 pm · Dinner 8:30 pm\nDirections: https://share.google/E3YiqVfig67yujN7W',location:'Avior Marquee, Gulberg Greens, Islamabad'});
+  const DIR='https://share.google/E3YiqVfig67yujN7W';
   const wa=t=>`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(t)}`;
-  const duas={en:['Mubarak! May Allah bless you both','Wishing you a lifetime of love and barakah','See you at the Shalima'],ur:['مبارک ہو! اللہ آپ دونوں کو خوش رکھے','زندگی بھر کی محبت اور برکت کی دعا','شادی و ولیمہ پر ملاقات ہوگی']};
-  const dua=$('dua');const upd=()=>{$('sendDua').href=wa((dua.value.trim()||'Mubarak ho! 🤍')+'\n— for Haider & Areeba')};
-  const renderChips=()=>{const ur=body.classList.contains('ur'),c=$('chips');c.innerHTML='';duas[ur?'ur':'en'].forEach(t=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=t;b.addEventListener('click',()=>{c.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');dua.value=t;upd()});c.appendChild(b)})};
-  renderChips();dua.addEventListener('input',upd);upd();
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
-  document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+  let cur={i:0,id:'arrival',n:6},duaText='';
+  const icoCal='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',icoPin='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+  const link=(cls,href,html)=>{const a=document.createElement('a');a.className='ab '+cls;a.href=href;a.target='_blank';a.rel='noopener';a.innerHTML=html;return a};
+  const btn=(cls,html,fn)=>{const b=document.createElement('button');b.type='button';b.className='ab '+cls;b.innerHTML=html;b.addEventListener('click',fn);return b};
+  const render=()=>{const L=T[lang],a=$('acts');a.innerHTML='';$('title').textContent=L[cur.id]||'';$('dots').innerHTML=Array.from({length:cur.n},(_,k)=>`<i class="${k===cur.i?'on':''}"></i>`).join('');
+    $('prev').disabled=cur.i===0;$('next').disabled=cur.i===cur.n-1;
+    if(cur.id==='date')a.append(link('p',calURL,icoCal+L.cal));
+    if(cur.id==='venue'){a.append(link('p',DIR,icoPin+L.dir));a.append(link('',calURL,icoCal+L.cal))}
+    if(cur.id==='duas'){const row=document.createElement('div');row.className='chipsrow';row.style.width='100%';L.d.forEach(s=>{const c=document.createElement('button');c.type='button';c.className='chip'+(duaText===s?' sel':'');c.textContent=s;c.addEventListener('click',()=>{duaText=s;inp.value=s;upd();row.querySelectorAll('.chip').forEach(x=>x.classList.toggle('sel',x===c))});row.append(c)});
+      const wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;width:100%';const inp=document.createElement('input');inp.className='duain';inp.placeholder=L.type;inp.value=duaText;inp.setAttribute('aria-label','Your dua');
+      const send=link('p','#',L.send);const upd=()=>{duaText=inp.value;send.href=wa((inp.value.trim()||'Mubarak ho! 🤍')+'\n— for Haider & Areeba')};inp.addEventListener('input',upd);upd();wrap.append(inp);a.append(row,wrap,send)}
+    if(cur.id==='closing')a.append(btn('',L.replay,()=>{$('dock').classList.remove('on');window.__3d.replay()}))};
+  addEventListener('station',e=>{cur=e.detail;render();$('hint').classList.toggle('on',cur.i===0);if(cur.i===0)setTimeout(()=>$('hint').classList.remove('on'),4500)});
+  addEventListener('arrived',()=>{$('dock').classList.add('on')});
+  $('prev').addEventListener('click',()=>window.__3d.prev());$('next').addEventListener('click',()=>window.__3d.next());
+  addEventListener('keydown',e=>{if(!window.__3d)return;if(e.key==='ArrowRight'||e.key==='ArrowDown')window.__3d.next();if(e.key==='ArrowLeft'||e.key==='ArrowUp')window.__3d.prev()});
+  $('lang').addEventListener('click',()=>{lang=lang==='en'?'ur':'en';body.classList.toggle('ur',lang==='ur');document.documentElement.lang=lang;$('lang').textContent=lang==='ur'?'EN':'اردو';window.__3d&&window.__3d.setLang(lang);render()});
 }
 </script>
 <script src="three.min.js" defer></script>
