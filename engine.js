@@ -199,51 +199,56 @@ applyMode('evening');
 // ---------- the invitation, written in 3D ----------
 let LANG='en';
 const UR=()=>LANG==='ur';
-const F={script:'"Great Vibes", cursive',serif:'"Cormorant Garamond", serif',it:'italic 500',sans:'Jost, sans-serif',ar:'"Amiri", serif',ur:'"Noto Nastaliq Urdu", serif'};
-const paperBg=(x,w,h,dark)=>{x.fillStyle=dark?'#2a1424':'#fffaf0';x.fillRect(0,0,w,h);
- const g=x.createRadialGradient(w/2,h*.4,10,w/2,h/2,h*.75);g.addColorStop(0,dark?'rgba(120,40,70,.35)':'rgba(255,255,255,.6)');g.addColorStop(1,dark?'rgba(0,0,0,.25)':'rgba(220,190,140,.18)');x.fillStyle=g;x.fillRect(0,0,w,h);
- x.strokeStyle='#c9a24e';x.lineWidth=10;x.strokeRect(26,26,w-52,h-52);x.lineWidth=3;x.strokeRect(48,48,w-96,h-96);
- [[48,48],[w-48,48],[48,h-48],[w-48,h-48]].forEach(([cx,cy])=>{x.fillStyle='#c9a24e';x.beginPath();x.moveTo(cx,cy-16);x.lineTo(cx+16,cy);x.lineTo(cx,cy+16);x.lineTo(cx-16,cy);x.closePath();x.fill()})};
-const orn=(x,w,y)=>{x.strokeStyle='#c9a24e';x.lineWidth=3;x.beginPath();x.moveTo(w/2-200,y);x.lineTo(w/2-30,y);x.moveTo(w/2+30,y);x.lineTo(w/2+200,y);x.stroke();x.fillStyle='#c9a24e';x.beginPath();x.moveTo(w/2,y-14);x.lineTo(w/2+14,y);x.lineTo(w/2,y+14);x.lineTo(w/2-14,y);x.closePath();x.fill()};
-const txt=(x,s,font,color,X,Y,ls)=>{x.font=font;x.fillStyle=color;x.textAlign='center';if(ls&&x.letterSpacing!==undefined)x.letterSpacing=ls+'px';x.fillText(s,X,Y);if(x.letterSpacing!==undefined)x.letterSpacing='0px'};
+const F={ar:'"Amiri", serif',ur:'"Noto Nastaliq Urdu", serif'};
+const SERIF=(wt,px)=>`${wt} ${px}px "Cormorant Garamond", Georgia, serif`,SANS=(wt,px)=>`${wt} ${px}px Jost, Arial, sans-serif`,SCRIPT=px=>`${px}px "Great Vibes", cursive`,URF=(wt,px)=>`${wt} ${px}px "Noto Nastaliq Urdu", serif`;
+const INK='#4a1220',GOLD='#94701f',SOFT='#5a4a44';
+const paperBg=(x,w,h,dark)=>{x.fillStyle=dark?'#2a1020':'#fffaf2';x.fillRect(0,0,w,h);
+ x.strokeStyle=dark?'#e2b65a':'#b8903f';x.lineWidth=12;x.strokeRect(24,24,w-48,h-48);x.lineWidth=3;x.strokeRect(46,46,w-92,h-92)};
+const rule=(x,w,y,c)=>{x.strokeStyle=c||'#b8903f';x.lineWidth=4;x.beginPath();x.moveTo(w/2-220,y);x.lineTo(w/2-28,y);x.moveTo(w/2+28,y);x.lineTo(w/2+220,y);x.stroke();x.fillStyle=c||'#b8903f';x.beginPath();x.moveTo(w/2,y-14);x.lineTo(w/2+14,y);x.lineTo(w/2,y+14);x.lineTo(w/2-14,y);x.closePath();x.fill()};
+// draws centred text, shrinking it to fit the board, with an optional stroke to thicken thin fonts
+const txt=(x,s,font,color,X,Y,o={})=>{let size=+font.match(/(\d+)px/)[1];const maxW=o.max||880;x.textAlign='center';x.textBaseline='alphabetic';
+ let f=font;x.font=f;while(x.measureText(s).width>maxW&&size>18){size-=2;f=font.replace(/\d+px/,size+'px');x.font=f}
+ if(o.ls&&'letterSpacing' in x)x.letterSpacing=o.ls+'px';x.fillStyle=color;if(o.stroke){x.lineJoin='round';x.strokeStyle=color;x.lineWidth=o.stroke;x.strokeText(s,X,Y)}x.fillText(s,X,Y);if('letterSpacing' in x)x.letterSpacing='0px'};
 const DRAW={
- welcome(x,w,h){paperBg(x,w,h);txt(x,'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ',`700 54px ${F.ar}`,'#b8903f',w/2,170);
-  if(UR()){txt(x,'اپنے اہلِ خانہ کے ہمراہ',`500 46px ${F.ur}`,'#6a5a52',w/2,300);txt(x,'آپ کو شادی و ولیمہ کی تقریب میں',`500 46px ${F.ur}`,'#6a5a52',w/2,390);txt(x,'مدعو کرتے ہیں',`500 46px ${F.ur}`,'#6a5a52',w/2,480);
-   txt(x,'حیدر علی',`700 92px ${F.ur}`,'#7a1b2c',w/2,690);txt(x,'و',`700 60px ${F.ur}`,'#b8903f',w/2,810);txt(x,'اریبہ عثمان',`700 92px ${F.ur}`,'#7a1b2c',w/2,960)}
-  else{txt(x,'Together with their families,',`${F.it} 50px ${F.serif}`,'#6a5a52',w/2,290);txt(x,'request the pleasure of your company',`${F.it} 50px ${F.serif}`,'#6a5a52',w/2,354);txt(x,'at the Shalima of',`${F.it} 50px ${F.serif}`,'#6a5a52',w/2,418);
-   txt(x,'Haider Ali',`150px ${F.script}`,'#7a1b2c',w/2,640);txt(x,'&',`100px ${F.script}`,'#b8903f',w/2,780);txt(x,'Areeba Usman',`150px ${F.script}`,'#7a1b2c',w/2,950)}
-  orn(x,w,1090);txt(x,UR()?'شادی و ولیمہ':'S H A L I M A',UR()?`500 50px ${F.ur}`:`500 44px ${F.sans}`,'#b8903f',w/2,1200)},
- date(x,w,h){paperBg(x,w,h);txt(x,UR()?'تاریخ یاد رکھیں':'S A V E   T H E   D A T E',UR()?`500 48px ${F.ur}`:`500 40px ${F.sans}`,'#b8903f',w/2,180);
-  txt(x,UR()?'ہفتہ':'Saturday',UR()?`700 64px ${F.ur}`:`${F.it} 72px ${F.serif}`,'#6a5a52',w/2,310);
-  txt(x,'09',`500 330px ${F.serif}`,'#7a1b2c',w/2,620);txt(x,UR()?'جنوری ۲۰۲۷':'J A N U A R Y   2 0 2 7',UR()?`700 60px ${F.ur}`:`500 46px ${F.sans}`,'#3a2a26',w/2,730);
-  orn(x,w,820);
-  [[UR()?'آمد':'ARRIVAL',UR()?'شام ۷ بجے':'7:00 pm',w*.28],[UR()?'عشائیہ':'DINNER',UR()?'رات ساڑھے ۸':'8:30 pm',w*.72]].forEach(([a,b,X])=>{x.strokeStyle='#e3cfa4';x.lineWidth=3;x.strokeRect(X-170,880,340,230);
-   txt(x,b,UR()?`700 54px ${F.ur}`:`500 76px ${F.serif}`,'#7a1b2c',X,990);txt(x,a,UR()?`500 40px ${F.ur}`:`500 30px ${F.sans}`,'#7a6a62',X,1060,6)});
-  txt(x,UR()?'شادی و ولیمہ':'Shalima',UR()?`700 50px ${F.ur}`:`80px ${F.script}`,'#b8903f',w/2,1240)},
- venue(x,w,h){paperBg(x,w,h,true);txt(x,UR()?'مقام':'T H E   V E N U E',UR()?`500 50px ${F.ur}`:`500 40px ${F.sans}`,'#f3d08a',w/2,170);
-  txt(x,UR()?'ایویئر مارکی':'Avior Marquee',UR()?`700 96px ${F.ur}`:`500 120px ${F.serif}`,'#fff6ea',w/2,350);txt(x,UR()?'گلبرگ گرینز، اسلام آباد':'Gulberg Greens, Islamabad',UR()?`500 52px ${F.ur}`:`${F.it} 64px ${F.serif}`,'#e8cfae',w/2,470);
-  orn(x,w,560);txt(x,UR()?'ہفتہ ۹ جنوری · شام ۷ بجے':'Saturday 9 January · 7:00 pm',UR()?`500 46px ${F.ur}`:`500 40px ${F.sans}`,'#f3d08a',w/2,660)},
- duas(x,w,h){paperBg(x,w,h);txt(x,UR()?'دعا دیجیے':'L E A V E   A   B L E S S I N G',UR()?`500 48px ${F.ur}`:`500 38px ${F.sans}`,'#b8903f',w/2,180);
-  txt(x,UR()?'اپنی دعائیں بھیجیں':'Send your duas',UR()?`700 80px ${F.ur}`:`500 110px ${F.serif}`,'#7a1b2c',w/2,340);orn(x,w,420);
-  const d=UR()?['مبارک ہو! اللہ آپ دونوں کو خوش رکھے','زندگی بھر کی محبت اور برکت کی دعا','شادی و ولیمہ پر ملاقات ہوگی']:['“Mubarak! May Allah bless you both”','“A lifetime of love and barakah”','“See you at the Shalima”'];
-  d.forEach((s,i)=>txt(x,s,UR()?`500 46px ${F.ur}`:`${F.it} 56px ${F.serif}`,'#6a5a52',w/2,560+i*130));
-  txt(x,UR()?'نیچے بٹن سے واٹس ایپ پر بھیجیں':'Tap below to send yours on WhatsApp',UR()?`500 40px ${F.ur}`:`500 34px ${F.sans}`,'#b8903f',w/2,1000)},
- closing(x,w,h){x.clearRect(0,0,w,h);x.shadowColor='rgba(255,200,120,.9)';x.shadowBlur=30;
-  txt(x,UR()?'محبتوں اور دعاؤں کے ساتھ':'With love & duas',UR()?`500 60px ${F.ur}`:`${F.it} 80px ${F.serif}`,'#fff1d8',w/2,150);
-  const g=x.createLinearGradient(0,0,w,0);g.addColorStop(0,'#e9b85a');g.addColorStop(.5,'#fff3cf');g.addColorStop(1,'#e9b85a');
-  txt(x,UR()?'حیدر و اریبہ':'Haider & Areeba',UR()?`700 120px ${F.ur}`:`200px ${F.script}`,g,w/2,400);x.shadowBlur=0}
+ welcome(x,w,h){paperBg(x,w,h);txt(x,'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ',`700 62px ${F.ar}`,GOLD,w/2,170);
+  if(UR()){txt(x,'آپ کو دعوت دی جاتی ہے',URF(700,56),SOFT,w/2,330);txt(x,'شادی و ولیمہ',URF(700,72),GOLD,w/2,470);
+   txt(x,'حیدر علی',URF(700,110),INK,w/2,700);txt(x,'و',URF(700,70),GOLD,w/2,830);txt(x,'اریبہ عثمان',URF(700,110),INK,w/2,1010)}
+  else{txt(x,'You are invited to the',SERIF(700,64),SOFT,w/2,300);txt(x,'SHALIMA',SANS(600,92),GOLD,w/2,420,{ls:18});txt(x,'of',SERIF(700,56),SOFT,w/2,500);
+   txt(x,'HAIDER ALI',SERIF(700,128),INK,w/2,690,{ls:4});txt(x,'&',SCRIPT(150),GOLD,w/2,850,{stroke:3});txt(x,'AREEBA USMAN',SERIF(700,118),INK,w/2,1010,{ls:3})}
+  rule(x,w,1110);txt(x,UR()?'ہفتہ ۹ جنوری ۲۰۲۷':'SATURDAY · 9 JANUARY 2027',UR()?URF(700,52):SANS(600,48),INK,w/2,1220,{ls:UR()?0:4})},
+ date(x,w,h){paperBg(x,w,h);txt(x,UR()?'تاریخ یاد رکھیں':'SAVE THE DATE',UR()?URF(700,60):SANS(600,60),GOLD,w/2,175,{ls:UR()?0:12});
+  txt(x,UR()?'ہفتہ':'SATURDAY',UR()?URF(700,76):SANS(600,64),SOFT,w/2,310,{ls:UR()?0:14});
+  txt(x,'09',SERIF(700,330),INK,w/2,610);txt(x,UR()?'جنوری ۲۰۲۷':'JANUARY 2027',UR()?URF(700,72):SANS(600,66),INK,w/2,790,{ls:UR()?0:10});
+  rule(x,w,858);
+  [[UR()?'آمد':'ARRIVAL',UR()?'۷ بجے':'7:00 PM',w*.27],[UR()?'عشائیہ':'DINNER',UR()?'ساڑھے ۸':'8:30 PM',w*.73]].forEach(([a,b,X])=>{x.fillStyle='#f6ead2';x.fillRect(X-200,895,400,250);x.strokeStyle='#b8903f';x.lineWidth=4;x.strokeRect(X-200,895,400,250);
+   txt(x,b,UR()?URF(700,72):SERIF(700,92),INK,X,1015,{max:370});txt(x,a,UR()?URF(700,46):SANS(600,40),GOLD,X,1100,{ls:UR()?0:6,max:370})});
+  txt(x,UR()?'شادی و ولیمہ':'THE SHALIMA',UR()?URF(700,56):SANS(600,46),GOLD,w/2,1250,{ls:UR()?0:10})},
+ venue(x,w,h){paperBg(x,w,h,true);txt(x,UR()?'مقام':'THE VENUE',UR()?URF(700,62):SANS(600,56),'#f3d08a',w/2,175,{ls:UR()?0:14});
+  txt(x,UR()?'ایویئر مارکی':'AVIOR MARQUEE',UR()?URF(700,110):SERIF(700,124),'#ffffff',w/2,370,{ls:UR()?0:4});
+  txt(x,UR()?'گلبرگ گرینز، اسلام آباد':'Gulberg Greens, Islamabad',UR()?URF(700,58):SERIF(700,72),'#f6dcc0',w/2,490);
+  rule(x,w,575,'#e2b65a');txt(x,UR()?'ہفتہ ۹ جنوری · شام ۷ بجے':'SAT 9 JANUARY · 7:00 PM',UR()?URF(700,52):SANS(600,50),'#f3d08a',w/2,680,{ls:UR()?0:4})},
+ duas(x,w,h){paperBg(x,w,h);txt(x,UR()?'دعا دیجیے':'LEAVE A BLESSING',UR()?URF(700,56):SANS(600,52),GOLD,w/2,170,{ls:UR()?0:10});
+  txt(x,UR()?'اپنی دعائیں بھیجیں':'Send your duas',UR()?URF(700,96):SERIF(700,128),INK,w/2,340);rule(x,w,420);
+  const d=UR()?['اللہ آپ دونوں کو خوش رکھے','محبت اور برکت کی دعا','شادی پر ملاقات ہوگی']:['May Allah bless you both','A lifetime of love & barakah','See you at the Shalima'];
+  d.forEach((s,i)=>txt(x,s,UR()?URF(700,60):SERIF(700,72),SOFT,w/2,560+i*125));
+  txt(x,UR()?'نیچے سے واٹس ایپ پر بھیجیں':'Send yours on WhatsApp below',UR()?URF(700,46):SANS(600,42),GOLD,w/2,960,{ls:UR()?0:2})},
+ closing(x,w,h){x.clearRect(0,0,w,h);x.shadowColor='rgba(0,0,0,.65)';x.shadowBlur=18;
+  txt(x,UR()?'محبتوں اور دعاؤں کے ساتھ':'WITH LOVE & DUAS',UR()?URF(700,62):SANS(600,56),'#ffe9c2',w/2,110,{ls:UR()?0:12});
+  const g=x.createLinearGradient(0,0,w,0);g.addColorStop(0,'#f0c46a');g.addColorStop(.5,'#fff6dc');g.addColorStop(1,'#f0c46a');
+  txt(x,UR()?'حیدر و اریبہ':'Haider & Areeba',UR()?URF(700,120):SCRIPT(170),g,w/2,300,{stroke:UR()?0:3,max:800});x.shadowBlur=0}
 };
 const boardMeshes={};
 const makeBoard=(kind,cw,ch,ww,hh,pos,rotY,opts={})=>{const c=document.createElement('canvas');c.width=cw;c.height=ch;const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=Math.min(8,R.capabilities.getMaxAnisotropy());
  const m=new T.MeshBasicMaterial({map:t,transparent:!!opts.transparent,depthWrite:!opts.transparent,toneMapped:false});const mesh=new T.Mesh(new T.PlaneGeometry(ww,hh),m);mesh.position.copy(pos);mesh.rotation.y=rotY||0;S.add(mesh);
- boardMeshes[kind]={mesh,c,t,draw:()=>{const x=c.getContext('2d');x.clearRect(0,0,cw,ch);DRAW[kind](x,cw,ch);t.needsUpdate=true}};return mesh};
+ t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=R.capabilities.getMaxAnisotropy();
+ boardMeshes[kind]={mesh,c,t,draw:()=>{const x=c.getContext('2d');const s=cw/1024;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cw,ch);x.setTransform(s,0,0,s,0,0);DRAW[kind](x,1024,ch/s);t.needsUpdate=true}};return mesh};
 // easels
 const easel=(x,z,rot)=>{const g=new T.Group();const wood=mat('easel',0xc9a24e,{metalness:.7,roughness:.3});
  [[-.62,0],[.62,0]].forEach(([dx])=>{const l=new T.Mesh(new T.CylinderGeometry(.035,.04,2.9,8),wood);l.position.set(dx,1.42,-.12);l.rotation.z=dx<0?.06:-.06;l.rotation.x=-.1;g.add(l)});
  const back=new T.Mesh(new T.CylinderGeometry(.03,.035,2.7,8),wood);back.position.set(0,1.3,-.55);back.rotation.x=.32;g.add(back);
  const ledge=new T.Mesh(new T.BoxGeometry(1.5,.06,.12),wood);ledge.position.set(0,.66,0);g.add(ledge);
  const frame=new T.Mesh(new T.BoxGeometry(1.74,2.32,.06),wood);frame.position.set(0,1.8,-.05);g.add(frame);
- const fl=[];for(let i=0;i<60;i++){const a=rand()*Math.PI*2;fl.push([Math.cos(a)*.18+(rand()-.5)*.5-.55,2.95+Math.sin(a)*.1+rand()*.12,(rand()-.5)*.2,rnd(.7,1.2)])}
+ const fl=[];for(let i=0;i<60;i++){const a=rand()*Math.PI*2;fl.push([Math.cos(a)*.12+(rand()-.5)*.32-.66,2.94+Math.sin(a)*.06+rand()*.08,(rand()-.5)*.14,rnd(.45,.75)])}
  g.position.set(x,0,z);g.rotation.y=rot;S.add(g);
  const fm=new T.InstancedMesh(new T.IcosahedronGeometry(.07,1),mat('eflower',0xffffff,{roughness:.5}),fl.length);const d=new T.Object3D();const fc=['#ffffff','#f6d6cc','#f2b8c4','#fff4e6'];
  fl.forEach((p,i)=>{d.position.set(p[0],p[1],p[2]);d.scale.setScalar(p[3]);d.updateMatrix();fm.setMatrixAt(i,d.matrix);fm.setColorAt(i,C(fc[i%4]))});g.add(fm);
@@ -251,25 +256,25 @@ const easel=(x,z,rot)=>{const g=new T.Group();const wood=mat('easel',0xc9a24e,{m
 const EZ=PZ+3.6;
 const eL=easel(-3.7,EZ,.38),eR=easel(3.7,EZ,-.38);
 const bpos=(g,dy=1.8)=>{const v=new T.Vector3(0,dy,.0);v.applyAxisAngle(T.Object3D.DefaultUp,g.rotation.y);return v.add(g.position)};
-makeBoard('welcome',1024,1360,1.6,2.125,bpos(eL).add(new T.Vector3(Math.sin(.38)*.01,0,Math.cos(.38)*.01)),.38);
-makeBoard('date',1024,1360,1.6,2.125,bpos(eR).add(new T.Vector3(Math.sin(-.38)*.01,0,Math.cos(-.38)*.01)),-.38);
+makeBoard('welcome',1536,2040,1.6,2.125,bpos(eL).add(new T.Vector3(Math.sin(.38)*.01,0,Math.cos(.38)*.01)),.38);
+makeBoard('date',1536,2040,1.6,2.125,bpos(eR).add(new T.Vector3(Math.sin(-.38)*.01,0,Math.cos(-.38)*.01)),-.38);
 // live countdown plaque under the date board
-const cdC=document.createElement('canvas');cdC.width=1024;cdC.height=200;const cdT=new T.CanvasTexture(cdC);cdT.encoding=T.sRGBEncoding;
+const cdC=document.createElement('canvas');cdC.width=1536;cdC.height=300;const cdT=new T.CanvasTexture(cdC);cdT.encoding=T.sRGBEncoding;
 const cdMesh=new T.Mesh(new T.PlaneGeometry(1.6,.31),new T.MeshBasicMaterial({map:cdT,toneMapped:false}));{const p=bpos(eR,.42);cdMesh.position.copy(p).add(new T.Vector3(Math.sin(-.38)*.05,0,Math.cos(-.38)*.05));cdMesh.rotation.y=-.38;S.add(cdMesh)}
 const TARGET=Date.UTC(2027,0,9,14,0,0);let lastCd='';
 const drawCd=()=>{let s=Math.max(0,Math.floor((TARGET-Date.now())/1000));const v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];const key=v.join(':')+LANG;if(key===lastCd)return;lastCd=key;
- const x=cdC.getContext('2d'),w=1024,h=200;x.fillStyle='#2a1424';x.fillRect(0,0,w,h);x.strokeStyle='#c9a24e';x.lineWidth=6;x.strokeRect(8,8,w-16,h-16);
- const L=UR()?['دن','گھنٹے','منٹ','سیکنڈ']:['DAYS','HOURS','MINS','SECS'];v.forEach((n,i)=>{const X=128+i*256;txt(x,String(n).padStart(2,'0'),`500 96px ${F.serif}`,'#f3d08a',X,118);txt(x,L[i],UR()?`500 30px ${F.ur}`:`500 24px ${F.sans}`,'#e8cfae',X,168,4)});cdT.needsUpdate=true};
+ const x=cdC.getContext('2d');x.setTransform(1.5,0,0,1.5,0,0);const w=1024,h=200;x.fillStyle='#2a1020';x.fillRect(0,0,w,h);x.strokeStyle='#e2b65a';x.lineWidth=6;x.strokeRect(8,8,w-16,h-16);
+ const L=UR()?['دن','گھنٹے','منٹ','سیکنڈ']:['DAYS','HOURS','MINS','SECS'];v.forEach((n,i)=>{const X=128+i*256;txt(x,String(n).padStart(2,'0'),SERIF(700,104),'#ffe2a0',X,118,{max:220});txt(x,L[i],UR()?URF(700,30):SANS(600,28),'#f6dcc0',X,170,{ls:UR()?0:4,max:220})});cdT.needsUpdate=true};
 // venue: floating board + pin over the forecourt
-makeBoard('venue',1024,760,4.4,3.27,new T.Vector3(0,9.3,1),0);
+makeBoard('venue',1536,1140,4.4,3.27,new T.Vector3(0,9.3,1),0);
 const pin=new T.Group();{const pm2=new T.MeshStandardMaterial({color:C(0xe2b65a),metalness:.9,roughness:.25,emissive:C(0x5a3a08)});const s=new T.Mesh(new T.SphereGeometry(.55,24,16),pm2);s.position.y=.6;pin.add(s);const c=new T.Mesh(new T.ConeGeometry(.5,1.2,24),pm2);c.rotation.x=Math.PI;c.position.y=-.1;pin.add(c);const d=new T.Mesh(new T.SphereGeometry(.22,16,12),new T.MeshBasicMaterial({color:0xffffff}));d.position.set(0,.62,.45);pin.add(d);pin.add(Object.assign(glow(0xffd28a,4,.6),{}))}
 pin.position.set(0,12.2,1);S.add(pin);
 // duas board on a stand by the left fountain
 const dStand=new T.Group();{const gm=mat('easel',0xc9a24e);const p=new T.Mesh(new T.CylinderGeometry(.06,.08,1.2,10),gm);p.position.y=.6;dStand.add(p);const b=new T.Mesh(new T.CylinderGeometry(.5,.6,.12,20),gm);b.position.y=.06;dStand.add(b);const f=new T.Mesh(new T.BoxGeometry(2.3,2.06,.08),gm);f.position.set(0,2.05,-.05);dStand.add(f)}
 dStand.position.set(-8.5,0,21);dStand.rotation.y=.55;S.add(dStand);
-makeBoard('duas',1024,920,2.2,1.98,bpos(dStand,2.05).add(new T.Vector3(Math.sin(.55)*.02,0,Math.cos(.55)*.02)),.55);
+makeBoard('duas',1536,1380,2.2,1.98,bpos(dStand,2.05).add(new T.Vector3(Math.sin(.55)*.02,0,Math.cos(.55)*.02)),.55);
 // closing message floating over the forecourt
-makeBoard('closing',1600,480,13,3.9,new T.Vector3(0,12.2,-2),0,{transparent:true});
+makeBoard('closing',2048,614,13,3.9,new T.Vector3(0,12.2,-2),0,{transparent:true});
 boardMeshes.venue.mesh.material.transparent=true;boardMeshes.venue.mesh.material.opacity=0;boardMeshes.venue.mesh.visible=false;boardMeshes.closing.mesh.material.opacity=0;boardMeshes.closing.mesh.visible=false;pin.visible=false;
 const drawAllBoards=()=>{Object.values(boardMeshes).forEach(b=>b.draw());lastCd='';drawCd()};
 
@@ -277,10 +282,10 @@ const drawAllBoards=()=>{Object.values(boardMeshes).forEach(b=>b.draw());lastCd=
 const camFor=(mesh,dist,lift=.12)=>{const n=new T.Vector3(0,0,1).applyAxisAngle(T.Object3D.DefaultUp,mesh.rotation.y);return{pos:mesh.position.clone().add(n.multiplyScalar(dist)).add(new T.Vector3(0,lift,0)),look:mesh.position.clone()}};
 const STATIONS=()=>{const portrait=CAM.aspect<.75,k=portrait?1:.8;return[
  {id:'arrival',pos:new T.Vector3(7.5,2.6,19.5),look:new T.Vector3(-.5,3.4,-1)},
- Object.assign({id:'welcome'},camFor(boardMeshes.welcome.mesh,(portrait?3.25:2.7))),
- Object.assign({id:'date'},(()=>{const c=camFor(boardMeshes.date.mesh,(portrait?3.9:3.1),-.25);c.look.y-=.62;return c})()),
- {id:'venue',pos:new T.Vector3(0,9.2,1+(portrait?10.5:8)),look:new T.Vector3(0,10,1)},
- Object.assign({id:'duas'},(()=>{const c=camFor(boardMeshes.duas.mesh,(portrait?4.7:3.4),-.1);c.look.y-=.7;return c})()),
+ Object.assign({id:'welcome'},(()=>{const c=camFor(boardMeshes.welcome.mesh,(portrait?3.05:2.5),-.05);c.look.y-=.28;return c})()),
+ Object.assign({id:'date'},(()=>{const c=camFor(boardMeshes.date.mesh,(portrait?3.75:3),-.25);c.look.y-=.66;return c})()),
+ {id:'venue',pos:new T.Vector3(0,9.1,1+(portrait?9.4:7.2)),look:new T.Vector3(0,9.95,1)},
+ Object.assign({id:'duas'},(()=>{const c=camFor(boardMeshes.duas.mesh,(portrait?5:3.4),-.1);c.look.y-=.85;return c})()),
  {id:'closing',pos:new T.Vector3(0,5.2,27),look:new T.Vector3(0,8.2,-2)}]};
 
 // ---------- path & camera ----------
@@ -309,7 +314,7 @@ const kick=()=>{if(!running&&visible&&!document.hidden){running=true;clock.getDe
 const tick=()=>{if(!visible||document.hidden){running=false;return}
  const dt=Math.min(.05,clock.getDelta()),t=clock.elapsedTime;
  // adapt
- if(started&&tier<2){acc+=dt;frames++;if(frames>=45){const fps=frames/acc;frames=0;acc=0;if(fps<38){tier++;if(tier===1){DPR=1;R.setPixelRatio(1);resize()}else{petals.count=70;fireOK=false;fountains.forEach(f=>f.pts.visible=false)}}}}
+ if(started&&tier<2){acc+=dt;frames++;if(frames>=45){const fps=frames/acc;frames=0;acc=0;if(fps<38){tier++;if(tier===1){DPR=Math.min(DPR,1.2);R.setPixelRatio(DPR);resize()}else{petals.count=70;fireOK=false;fountains.forEach(f=>f.pts.visible=false)}}}}
  if(started){const k=Math.min(1,(t-t0)/DRIVE),e=easeOut(k);prev.copy(car.position);placeCar(e);const dist=prev.distanceTo(car.position);for(let i=0;i<4;i++)wheels[i].rotation.z-=dist/.3;
   car.position.y=Math.sin(t*15)*.006*(1-k);
   if(!done){camAt(k);CAM.position.copy(tmpA);CAM.lookAt(tmpB);if(k>=1){done=true;arrive()}}
@@ -348,6 +353,6 @@ window.__3d={
 // precompile shaders + first frame before the guest taps, so nothing freezes after the tap
 const ready=()=>{if(document.body.classList.contains('ready'))return;try{R.compile(S,CAM);R.render(S,CAM)}catch(e){}document.body.classList.add('ready');const l=document.getElementById('load');if(l)l.textContent='';kick();if(document.body.classList.contains('opened'))window.__3d.begin()};
 if(SHOT){started=true;done=true;placeCar(1);CAM.position.copy(REST.pos);CAM.lookAt(REST.look);toP.copy(REST.pos);toL.copy(REST.look);curL.copy(REST.look);petals.visible=true;t0=-99}
-(document.fonts?Promise.all(['86px "Great Vibes"','italic 500 50px "Cormorant Garamond"','500 50px "Cormorant Garamond"','500 40px Jost','700 54px Amiri','500 46px "Noto Nastaliq Urdu"','700 46px "Noto Nastaliq Urdu"'].map(f=>document.fonts.load(f))):Promise.resolve()).catch(()=>{}).then(()=>{drawSign();drawAllBoards();setTimeout(ready,30)});
+(document.fonts?Promise.all(['86px "Great Vibes"','italic 500 50px "Cormorant Garamond"','500 50px "Cormorant Garamond"','500 40px Jost','600 40px Jost','700 60px "Cormorant Garamond"','700 54px Amiri','500 46px "Noto Nastaliq Urdu"','700 46px "Noto Nastaliq Urdu"'].map(f=>document.fonts.load(f))):Promise.resolve()).catch(()=>{}).then(()=>{drawSign();drawAllBoards();setTimeout(ready,30)});
 setTimeout(()=>{if(!document.body.classList.contains('ready'))ready()},6000);
 })();
