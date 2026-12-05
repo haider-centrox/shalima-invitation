@@ -189,9 +189,39 @@ car.traverse(o=>{if(o.isMesh&&o.material&&!o.material.transparent&&o.geometry.ty
 // ---------- petals & fireworks ----------
 const PN=170;const petals=new T.InstancedMesh(new T.PlaneGeometry(.13,.09),new T.MeshStandardMaterial({side:T.DoubleSide,roughness:.6}),PN);const pd=[],dm=new T.Object3D();const pcols=['#ffffff','#fff1e6','#f6c6cc','#e9cf9c','#d2394e'];
 for(let i=0;i<PN;i++){pd.push({x:rnd(-9,9),y:rnd(0,12),z:rnd(-3,14),vy:rnd(.01,.026),r:rnd(0,6),vr:rnd(-.05,.05)});petals.setColorAt(i,C(pcols[i%pcols.length]))}petals.visible=false;S.add(petals);
-const fws=[];const fwMats=[0xffe1a0,0xffffff,0xffc6d6].map(c=>c);let fireOK=true;
-const firework=()=>{if(!fireOK||fws.length>3)return;const n=90,p=new Float32Array(n*3),v=new Float32Array(n*3);const cx=rnd(-22,22),cy=rnd(20,28),cz=rnd(-45,-30);for(let i=0;i<n;i++){p.set([cx,cy,cz],i*3);const th=rand()*6.28,ph=Math.acos(2*rand()-1),s=rnd(.16,.21);v.set([Math.sin(ph)*Math.cos(th)*s,Math.cos(ph)*s,Math.sin(ph)*Math.sin(th)*s],i*3)}
- const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3));const pts=new T.Points(g,new T.PointsMaterial({size:.8,map:glowTex,color:fwMats[(rand()*3)|0],transparent:true,depthWrite:false,blending:T.AdditiveBlending,fog:false}));S.add(pts);fws.push({pts,v,life:1})};
+// ---------- fireworks: rockets, big bursts with trails, golden willows, hearts ----------
+let fireOK=true;const rockets=[],bursts=[];const FW_COLS=[[1,.72,.18],[1,.32,.6],[.95,.92,1],[1,.14,.24],[.2,.9,.85],[1,.5,.12],[.62,.42,1],[.4,1,.45]];
+const flashMat=new T.SpriteMaterial({map:glowTex,color:0xffffff,blending:T.AdditiveBlending,depthWrite:false,transparent:true,fog:false,toneMapped:false});
+const firework=(opt={})=>{if(!fireOK&&!opt.force)return;if(rockets.length+bursts.length>(fireOK?7:3))return;
+ const x=opt.x??rnd(-14,14),z=opt.z??rnd(-24,-13),y=opt.y??rnd(16,23);
+ const head=new T.Sprite(new T.SpriteMaterial({map:glowTex,color:0xfff0c8,blending:T.AdditiveBlending,depthWrite:false,transparent:true,fog:false}));head.scale.set(1.1,1.1,1);head.position.set(x+rnd(-1,1),2,z);S.add(head);
+ const tg=new T.BufferGeometry();tg.setAttribute('position',new T.BufferAttribute(new Float32Array(6),3));const tail=new T.LineSegments(tg,new T.LineBasicMaterial({color:0xffd9a0,transparent:true,opacity:.8,blending:T.AdditiveBlending,fog:false}));S.add(tail);
+ rockets.push({head,tail,x,y,z,vy:rnd(17,21),kind:opt.kind||['peony','peony','willow','ring','heart','peony'][(rand()*6)|0]})};
+const explode=(r)=>{const kind=r.kind,heart=kind==='heart',willow=kind==='willow',ring=kind==='ring';const n=heart?160:willow?170:ring?120:200;
+ const c1=willow?[1,.66,.2]:FW_COLS[(rand()*FW_COLS.length)|0],c2=FW_COLS[(rand()*FW_COLS.length)|0];
+ const pos=new Float32Array(n*3),col=new Float32Array(n*3),vel=new Float32Array(n*3),tp=new Float32Array(n*6),tc=new Float32Array(n*6);const sp=(willow?7:heart?6.5:ring?9:rnd(8,11))*1.45;
+ for(let i=0;i<n;i++){let vx,vy,vz;
+  if(heart){const t=i/n*Math.PI*2;vx=16*Math.pow(Math.sin(t),3)/16;vy=(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))/16;vz=rnd(-.05,.05)}
+  else if(ring){const t=i/n*Math.PI*2;vx=Math.cos(t);vy=Math.sin(t)*.35;vz=Math.sin(t)}
+  else{const th=rand()*6.283,ph=Math.acos(2*rand()-1);vx=Math.sin(ph)*Math.cos(th);vy=Math.cos(ph);vz=Math.sin(ph)*Math.sin(th)}
+  const s=sp*(heart||ring?1:rnd(.75,1.05));vel.set([vx*s,vy*s,vz*s],i*3);pos.set([r.x,r.y,r.z],i*3);const c=rand()<.7?c1:c2;col.set(c,i*3);tc.set([...c,...c],i*6)}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3));g.setAttribute('color',new T.BufferAttribute(col,3));
+ const pts=new T.Points(g,new T.PointsMaterial({size:willow?.8:.92,map:glowTex,vertexColors:true,transparent:true,depthWrite:false,blending:T.AdditiveBlending,fog:false,toneMapped:false}));S.add(pts);
+ const lg=new T.BufferGeometry();lg.setAttribute('position',new T.BufferAttribute(tp,3));lg.setAttribute('color',new T.BufferAttribute(tc,3));
+ const lines=new T.LineSegments(lg,new T.LineBasicMaterial({vertexColors:true,transparent:true,opacity:.75,blending:T.AdditiveBlending,depthWrite:false,fog:false,toneMapped:false}));S.add(lines);
+ const fl=new T.Sprite(flashMat.clone());fl.material.color.setRGB(...c1);fl.position.set(r.x,r.y,r.z);fl.scale.set(1,1,1);S.add(fl);
+ bursts.push({pts,lines,vel,fl,life:willow?3.2:2.3,max:willow?3.2:2.3,drag:willow?1.6:heart?1.1:1.9,grav:willow?3.2:heart?1.2:2.4,trail:willow?.22:.09,flash:0})};
+const fireTick=dt=>{for(let i=rockets.length-1;i>=0;i--){const r=rockets[i];r.vy-=9*dt;r.head.position.y+=r.vy*dt;r.head.position.x+=Math.sin(r.head.position.y*.6)*.01;
+  const a=r.tail.geometry.attributes.position.array;a[0]=r.head.position.x;a[1]=r.head.position.y;a[2]=r.head.position.z;a[3]=r.head.position.x;a[4]=r.head.position.y-Math.max(.5,r.vy*.12);a[5]=r.head.position.z;r.tail.geometry.attributes.position.needsUpdate=true;
+  if(r.head.position.y>=r.y||r.vy<2){explode(r);S.remove(r.head);S.remove(r.tail);r.head.material.dispose();r.tail.geometry.dispose();rockets.splice(i,1)}}
+ for(let i=bursts.length-1;i>=0;i--){const b=bursts[i];b.life-=dt;const k=Math.max(0,b.life/b.max),a=b.pts.geometry.attributes.position.array,t=b.lines.geometry.attributes.position.array,v=b.vel,dr=Math.exp(-b.drag*dt);
+  for(let j=0,q=0;j<a.length;j+=3,q+=6){v[j]*=dr;v[j+1]=v[j+1]*dr-b.grav*dt;v[j+2]*=dr;a[j]+=v[j]*dt;a[j+1]+=v[j+1]*dt;a[j+2]+=v[j+2]*dt;
+   t[q]=a[j];t[q+1]=a[j+1];t[q+2]=a[j+2];t[q+3]=a[j]-v[j]*b.trail;t[q+4]=a[j+1]-v[j+1]*b.trail;t[q+5]=a[j+2]-v[j+2]*b.trail}
+  b.pts.geometry.attributes.position.needsUpdate=true;b.lines.geometry.attributes.position.needsUpdate=true;
+  b.pts.material.opacity=Math.min(1,k*1.6)*(.75+.25*Math.sin(b.life*40));b.lines.material.opacity=.7*k;
+  b.flash+=dt;const fs=b.flash<.12?b.flash/.12*14:14;b.fl.scale.set(fs,fs,1);b.fl.material.opacity=.6*Math.max(0,1-b.flash/.45);
+  if(b.life<=0){[b.pts,b.lines,b.fl].forEach(o=>{S.remove(o);o.geometry&&o.geometry.dispose();o.material.dispose()});bursts.splice(i,1)}}};
+const volley=(n,gap)=>{for(let i=0;i<n;i++)setTimeout(()=>firework({force:true,kind:i===n-1?'heart':undefined,x:-12+i*(24/(n-1||1))+rnd(-1.5,1.5)}),i*gap)};
 
 // ---------- mode ----------
 let MODE;
@@ -352,11 +382,11 @@ const tick=()=>{if(!visible||document.hidden){running=false;return}
   if(!done){camAt(k);CAM.position.copy(tmpA);CAM.lookAt(tmpB);if(k>=1){done=true;arrive()}}
   else{stationTick(t,dt)}
   if(petals.visible){for(let i=0;i<petals.count;i++){const p=pd[i];p.y-=p.vy;p.x+=Math.sin(t+i)*.004;p.r+=p.vr;if(p.y<0){p.y=rnd(10,14);p.x=rnd(-9,9)}dm.position.set(p.x,p.y,p.z);dm.rotation.set(p.r,p.r*.7,p.r*.3);dm.updateMatrix();petals.setMatrixAt(i,dm.matrix)}petals.instanceMatrix.needsUpdate=true}
-  if(done&&rand()<dt*.6)firework()}
+  if(done){const skyView=pNow<.6||pNow>3.4;if(rand()<dt*(skyView?.9:.25))firework()}}
  // fountains
  for(const f of fountains){if(!f.pts.visible)continue;const a=f.pts.geometry.attributes.position.array,v=f.vel;for(let i=0;i<a.length/3;i++){const j=i*3,q=i*4;v[q+3]-=dt;if(v[q+3]<=0){a[j]=f.x;a[j+1]=1.9;a[j+2]=f.z;const an=rand()*6.28,sp=rnd(.6,1);v[q]=Math.cos(an)*sp;v[q+1]=rnd(3.2,4.2);v[q+2]=Math.sin(an)*sp;v[q+3]=1.2}
   else{v[q+1]-=9.8*dt;a[j]+=v[q]*dt;a[j+1]+=v[q+1]*dt;a[j+2]+=v[q+2]*dt;if(a[j+1]<.5){a[j+1]=.5;v[q+3]=0}}}f.pts.geometry.attributes.position.needsUpdate=true}
- for(let i=fws.length-1;i>=0;i--){const f=fws[i],a=f.pts.geometry.attributes.position.array,v=f.v;for(let j=0;j<a.length;j+=3){a[j]+=v[j];a[j+1]+=v[j+1];a[j+2]+=v[j+2];v[j+1]-=.003;v[j]*=.985;v[j+2]*=.985}f.pts.geometry.attributes.position.needsUpdate=true;f.life-=dt*.55;f.pts.material.opacity=Math.max(0,f.life);if(f.life<=0){S.remove(f.pts);f.pts.geometry.dispose();f.pts.material.dispose();fws.splice(i,1)}}
+ fireTick(dt);
  R.render(S,CAM);if(CR&&done)CR.render(cssScene,CAM);requestAnimationFrame(tick)};
 
 // ---------- continuous scroll camera ----------
@@ -381,7 +411,7 @@ const stationTick=(t,dt)=>{if(!pathP||Math.abs(pathAspect-CAM.aspect)>.05)NST=bu
 
 // ---------- public API ----------
 
-const arrive=()=>{curL.copy(REST.look);introBlend=0;pNow=pTarget=0;lastNear=-1;showAll(true);for(let i=0;i<3;i++)setTimeout(firework,i*400);window.dispatchEvent(new Event('arrived'))};
+const arrive=()=>{curL.copy(REST.look);introBlend=0;pNow=pTarget=0;lastNear=-1;showAll(true);volley(6,380);window.dispatchEvent(new Event('arrived'))};
 window.__3d={
  begin(){if(started)return;started=true;t0=clock.elapsedTime;petals.visible=true;done=false;kick()},
  replay(){done=false;yaw=0;t0=clock.elapsedTime;placeCar(0);showAll(false);kick()},
