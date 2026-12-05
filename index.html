@@ -184,11 +184,22 @@ body.ur .t-en{display:none}body:not(.ur) .t-ur{display:none}
   // continuous scroll → camera progress
   let ticking=false;const onScroll=()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;if(!window.__3d||!body.classList.contains('scroll'))return;const max=document.documentElement.scrollHeight-innerHeight;const f=max>0?Math.min(1,Math.max(0,scrollY/max)):0;const n=window.__3d.count?window.__3d.count():6;window.__3d.setProgress(f*(n-1));$('bar').style.width=(f*100)+'%';if(scrollY>40)$('hint').classList.remove('on')})};
   addEventListener('scroll',onScroll,{passive:true});
+  // gentle settle: when scrolling stops close to a board, glide onto it so it's perfectly framed
+  let touching=false,snapT=0,snapping=false;
+  addEventListener('touchstart',()=>{touching=true;clearTimeout(snapT)},{passive:true});
+  addEventListener('touchend',()=>{touching=false;queueSnap()},{passive:true});
+  const glideTo=(y)=>{const y0=scrollY,d=y-y0,t0=performance.now(),dur=Math.min(700,250+Math.abs(d)*.6);snapping=true;
+    const step=now=>{const k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3);scrollTo(0,y0+d*e);if(k<1&&!touching)requestAnimationFrame(step);else snapping=false};requestAnimationFrame(step)};
+  const snap=()=>{if(touching||snapping||!body.classList.contains('scroll')||!window.__3d)return;const max=document.documentElement.scrollHeight-innerHeight;if(max<=0)return;
+    const n=window.__3d.count?window.__3d.count():6,p=scrollY/max*(n-1),r=Math.round(p),off=Math.abs(p-r);
+    if(off>.015&&off<.4)glideTo(r/(n-1)*max)};
+  const queueSnap=()=>{clearTimeout(snapT);snapT=setTimeout(snap,260)};
+  addEventListener('scroll',()=>{if(!snapping)queueSnap()},{passive:true});
   $('lang').addEventListener('click',()=>{lang=lang==='en'?'ur':'en';body.classList.toggle('ur',lang==='ur');document.documentElement.lang=lang;$('lang').textContent=lang==='ur'?'EN':'اردو';window.__3d&&window.__3d.setLang(lang);render()});
 }
 </script>
 <script src="three.min.js?v=128" defer></script>
 <script src="css3d.js?v=128" defer></script>
-<script src="engine.js?v=20261206g" defer></script>
+<script src="engine.js?v=20261206h" defer></script>
 </body>
 </html>
