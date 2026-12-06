@@ -2,25 +2,7 @@
   publish = "."
   command = ""
 
-# Always fetch the latest page so guests never see an old version
 [[headers]]
-  for = "/"
+  for = "/*"
   [headers.values]
-    Cache-Control = "no-cache"
-[[headers]]
-  for = "/index.html"
-  [headers.values]
-    Cache-Control = "no-cache"
-[[headers]]
-  for = "/engine.js"
-  [headers.values]
-    Cache-Control = "no-cache"
-# Big files that never change can be cached
-[[headers]]
-  for = "/*.mp3"
-  [headers.values]
-    Cache-Control = "public, max-age=86400"
-[[headers]]
-  for = "/fonts/*"
-  [headers.values]
-    Cache-Control = "public, max-age=31536000"
+    Cache-Control = "public, max-age=600"
